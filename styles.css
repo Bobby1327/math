@@ -299,6 +299,17 @@ body {
   box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35);
 }
 
+.bruno-note {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--danger-soft);
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
 .primary-btn {
   width: 100%;
   border: none;

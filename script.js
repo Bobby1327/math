@@ -4,6 +4,7 @@
   const STORAGE_KEY_BEST = "conta_rapida_recorde_v1";
   const STORAGE_KEY_SOUND = "conta_rapida_som_v1";
   const ROUND_DURATION_SECONDS = 60;
+  const BRUNO_QUESTION_SECONDS = 30;
 
   const state = {
     operation: "all",
@@ -44,8 +45,10 @@
 
   const hudScore = document.getElementById("hud-score");
   const hudTimerBox = document.getElementById("hud-timer-box");
+  const hudTimerLabel = document.getElementById("hud-timer-label");
   const hudTimer = document.getElementById("hud-timer");
   const hudStreak = document.getElementById("hud-streak");
+  const brunoNote = document.getElementById("bruno-note");
   const timerBarWrap = document.getElementById("timer-bar-wrap");
   const timerBar = document.getElementById("timer-bar");
 
@@ -299,15 +302,24 @@
     return shuffle(Array.from(set));
   }
 
+  function isBrunoMode() {
+    return state.difficulty === "bruno";
+  }
+
   function renderQuestion() {
     state.questionNumber += 1;
     state.isLocked = false;
     state.currentQuestion = generateQuestion();
 
+    const isBruno = isBrunoMode();
+    if (isBruno) {
+      state.timeLeft = BRUNO_QUESTION_SECONDS;
+      updateHUD();
+    }
+
     questionBox.classList.remove("is-correct", "is-wrong");
     feedbackLine.textContent = "";
     feedbackLine.className = "feedback-line";
-    const isBruno = state.difficulty === "bruno";
     questionTag.textContent = isBruno
       ? `Questão ${state.questionNumber} • 💀 Bruno`
       : `Questão ${state.questionNumber}`;
@@ -343,14 +355,19 @@
     hudScore.textContent = String(state.score);
     hudStreak.textContent = `${state.streak} 🔥`;
 
-    if (state.mode === "timed") {
+    const isBruno = isBrunoMode();
+    const hasTimer = isBruno || state.mode === "timed";
+
+    if (hasTimer) {
+      const maxSeconds = isBruno ? BRUNO_QUESTION_SECONDS : ROUND_DURATION_SECONDS;
+      hudTimerLabel.textContent = isBruno ? "Por questão" : "Tempo";
       hudTimerBox.classList.remove("is-hidden");
       timerBarWrap.classList.remove("is-hidden");
       hudTimer.textContent = `${state.timeLeft}s`;
-      const pct = Math.max(0, (state.timeLeft / ROUND_DURATION_SECONDS) * 100);
+      const pct = Math.max(0, (state.timeLeft / maxSeconds) * 100);
       timerBar.style.width = `${pct}%`;
 
-      const isLow = state.timeLeft <= 10;
+      const isLow = state.timeLeft <= (isBruno ? 7 : 10);
       hudTimerBox.classList.toggle("is-low", isLow);
       timerBar.classList.toggle("is-low", isLow);
     } else {
@@ -359,38 +376,8 @@
     }
   }
 
-  function handleAnswer(selectedValue, clickedBtn = null) {
-    if (!state.isPlaying || state.isLocked) return;
-    state.isLocked = true;
-
+  function revealAnswerState(clickedBtn = null, isCorrect = false) {
     const correctAnswer = state.currentQuestion.answer;
-    const isCorrect = selectedValue === correctAnswer;
-
-    if (isCorrect) {
-      state.correctCount += 1;
-      state.streak += 1;
-      if (state.streak > state.bestStreak) {
-        state.bestStreak = state.streak;
-      }
-      const basePoints = state.difficulty === "bruno" ? 20 : 10;
-      const streakBonus = Math.min(state.streak - 1, 5) * 2;
-      const earned = basePoints + streakBonus;
-      state.score += earned;
-
-      questionBox.classList.add("is-correct");
-      feedbackLine.textContent = `Acertou! +${earned} pontos`;
-      feedbackLine.classList.add("is-correct");
-      playTone("correct");
-    } else {
-      state.wrongCount += 1;
-      state.streak = 0;
-
-      questionBox.classList.add("is-wrong");
-      feedbackLine.textContent = `Ops! A resposta certa era ${correctAnswer}.`;
-      feedbackLine.classList.add("is-wrong");
-      playTone("wrong");
-    }
-
     if (state.inputMode === "options") {
       optionButtons.forEach((btn) => {
         btn.disabled = true;
@@ -404,12 +391,53 @@
     } else {
       answerInput.disabled = true;
     }
+  }
 
+  function handleAnswer(selectedValue, clickedBtn = null) {
+    if (!state.isPlaying || state.isLocked) return;
+    state.isLocked = true;
+
+    const isBruno = isBrunoMode();
+    const correctAnswer = state.currentQuestion.answer;
+    const isCorrect = selectedValue === correctAnswer;
+
+    if (isCorrect) {
+      state.correctCount += 1;
+      state.streak += 1;
+      if (state.streak > state.bestStreak) {
+        state.bestStreak = state.streak;
+      }
+      const basePoints = isBruno ? 30 : 10;
+      const streakStep = isBruno ? 3 : 2;
+      const streakBonus = Math.min(state.streak - 1, 5) * streakStep;
+      const earned = basePoints + streakBonus;
+      state.score += earned;
+
+      questionBox.classList.add("is-correct");
+      feedbackLine.textContent = `Acertou! +${earned} pontos`;
+      feedbackLine.classList.add("is-correct");
+      playTone("correct");
+    } else {
+      state.wrongCount += 1;
+      state.streak = 0;
+
+      questionBox.classList.add("is-wrong");
+      feedbackLine.textContent = isBruno
+        ? `Ops! A resposta certa era ${correctAnswer}. Fim de jogo!`
+        : `Ops! A resposta certa era ${correctAnswer}.`;
+      feedbackLine.classList.add("is-wrong");
+      playTone("wrong");
+    }
+
+    revealAnswerState(clickedBtn, isCorrect);
     updateHUD();
 
-    const delay = isCorrect ? 420 : 850;
+    const delay = isCorrect ? 420 : 900;
     state.advanceTimeoutId = window.setTimeout(() => {
-      if (state.isPlaying) {
+      if (!state.isPlaying) return;
+      if (!isCorrect && isBruno) {
+        finishGame("bruno-wrong");
+      } else {
         renderQuestion();
       }
     }, delay);
@@ -417,13 +445,34 @@
 
   function startTimer() {
     clearInterval(state.timerId);
-    if (state.mode !== "timed") return;
+    if (!isBrunoMode() && state.mode !== "timed") return;
 
     state.timerId = window.setInterval(() => {
+      if (!state.isPlaying || state.isLocked) return;
       state.timeLeft -= 1;
       updateHUD();
+
       if (state.timeLeft <= 0) {
-        finishGame();
+        if (isBrunoMode()) {
+          state.isLocked = true;
+          state.wrongCount += 1;
+          state.streak = 0;
+
+          questionBox.classList.add("is-wrong");
+          feedbackLine.textContent = `Tempo esgotado! A resposta certa era ${state.currentQuestion.answer}.`;
+          feedbackLine.classList.add("is-wrong");
+          playTone("wrong");
+          revealAnswerState(null, false);
+          updateHUD();
+
+          state.advanceTimeoutId = window.setTimeout(() => {
+            if (state.isPlaying) {
+              finishGame("bruno-timeout");
+            }
+          }, 950);
+        } else {
+          finishGame("timeout");
+        }
       }
     }, 1000);
   }
@@ -438,7 +487,7 @@
     state.streak = 0;
     state.bestStreak = 0;
     state.questionNumber = 0;
-    state.timeLeft = ROUND_DURATION_SECONDS;
+    state.timeLeft = isBrunoMode() ? BRUNO_QUESTION_SECONDS : ROUND_DURATION_SECONDS;
     state.isPlaying = true;
     state.isLocked = false;
 
@@ -448,7 +497,7 @@
     startTimer();
   }
 
-  function finishGame() {
+  function finishGame(reason = "normal") {
     if (!state.isPlaying) return;
     state.isPlaying = false;
     clearInterval(state.timerId);
@@ -469,7 +518,13 @@
     resStreak.textContent = String(state.bestStreak);
     newRecordBadge.classList.toggle("is-hidden", !isNewRecord);
 
-    if (accuracy >= 90 && state.correctCount >= 8) {
+    if (reason === "bruno-wrong") {
+      resultEmoji.textContent = "💀";
+      resultMessage.textContent = "Você errou no Modo Bruno! Fim de jogo!";
+    } else if (reason === "bruno-timeout") {
+      resultEmoji.textContent = "⏱️";
+      resultMessage.textContent = "O tempo acabou no Modo Bruno! Fim de jogo!";
+    } else if (accuracy >= 90 && state.correctCount >= 8) {
       resultEmoji.textContent = "🏆";
       resultMessage.textContent = "Incrível! Você é um gênio das contas!";
     } else if (accuracy >= 70 && state.correctCount >= 4) {
@@ -497,6 +552,10 @@
       document.querySelectorAll(`[data-group="${group}"]`).forEach((sibling) => {
         sibling.classList.toggle("is-selected", sibling === btn);
       });
+
+      if (group === "difficulty") {
+        brunoNote.classList.toggle("is-hidden", !isBrunoMode());
+      }
     });
   });
 
@@ -512,7 +571,7 @@
 
   startBtn.addEventListener("click", startGame);
   playAgainBtn.addEventListener("click", startGame);
-  quitBtn.addEventListener("click", finishGame);
+  quitBtn.addEventListener("click", () => finishGame("quit"));
   changeSettingsBtn.addEventListener("click", () => showScreen("setup"));
 
   optionButtons.forEach((btn) => {
