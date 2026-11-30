@@ -183,32 +183,47 @@
     return ops[randomInt(0, ops.length - 1)];
   }
 
-  function generateBrunoComboQuestion() {
+  // Returns the effective range config for Bruno based on question number
+  function getBrunoRangeForQuestion() {
+    const q = state.questionNumber + 1; // +1 because questionNumber is incremented in renderQuestion AFTER this call
+    if (q <= 2) {
+      // Questions 1-2: super easy (single-digit)
+      return { addSub: [1, 9], mul: [2, 5], divQ: [2, 5], divD: [2, 5], combo: false };
+    } else if (q === 3) {
+      // Question 3: even harder than normal Bruno (bigger numbers, always combo)
+      return { addSub: [500, 9999], mul: [25, 99], divQ: [20, 80], divD: [15, 45], combo: true };
+    } else {
+      // Questions 4+: normal Bruno
+      return { addSub: [180, 2950], mul: [18, 97], divQ: [15, 65], divD: [12, 39], combo: false };
+    }
+  }
+
+  function generateBrunoComboQuestion(cfg) {
     const pattern = randomInt(0, 2);
     let text = "";
     let answer = 0;
 
     if (pattern === 0) {
       // a × b + c
-      const a = randomInt(14, 48);
-      const b = randomInt(12, 35);
-      const c = randomInt(50, 450);
+      const a = randomInt(cfg.mul[0], cfg.mul[1]);
+      const b = randomInt(cfg.mul[0], cfg.mul[1]);
+      const c = randomInt(cfg.addSub[0], cfg.addSub[1]);
       text = `${a} × ${b} + ${c} = ?`;
       answer = a * b + c;
     } else if (pattern === 1) {
       // a × b − c (always non-negative)
-      const a = randomInt(16, 52);
-      const b = randomInt(12, 36);
+      const a = randomInt(cfg.mul[0], cfg.mul[1]);
+      const b = randomInt(cfg.mul[0], cfg.mul[1]);
       const product = a * b;
-      const c = randomInt(25, Math.min(480, product - 10));
+      const c = randomInt(cfg.addSub[0], Math.min(cfg.addSub[1], product - 1));
       text = `${a} × ${b} − ${c} = ?`;
       answer = product - c;
     } else {
       // a ÷ b + c (exact division)
-      const divisor = randomInt(9, 25);
-      const quotient = randomInt(12, 45);
+      const divisor = randomInt(cfg.divD[0], cfg.divD[1]);
+      const quotient = randomInt(cfg.divQ[0], cfg.divQ[1]);
       const a = divisor * quotient;
-      const c = randomInt(35, 380);
+      const c = randomInt(cfg.addSub[0], cfg.addSub[1]);
       text = `${a} ÷ ${divisor} + ${c} = ?`;
       answer = quotient + c;
     }
@@ -221,8 +236,36 @@
   }
 
   function generateQuestion() {
-    if (state.difficulty === "bruno" && state.operation === "all" && Math.random() < 0.45) {
-      return generateBrunoComboQuestion();
+    if (state.difficulty === "bruno") {
+      const brunoCfg = getBrunoRangeForQuestion();
+      // Q3 is always a mega-hard combo; for others, 45% chance of combo when Misturado
+      const doCombo = brunoCfg.combo || (state.operation === "all" && Math.random() < 0.45);
+      if (doCombo) {
+        return generateBrunoComboQuestion(brunoCfg);
+      }
+      const op = pickOperation();
+      const cfg = brunoCfg;
+      let a = 0, b = 0, symbol = "+", answer = 0;
+      if (op === "add") {
+        a = randomInt(cfg.addSub[0], cfg.addSub[1]);
+        b = randomInt(cfg.addSub[0], cfg.addSub[1]);
+        symbol = "+"; answer = a + b;
+      } else if (op === "sub") {
+        a = randomInt(cfg.addSub[0], cfg.addSub[1]);
+        b = randomInt(cfg.addSub[0], cfg.addSub[1]);
+        if (b > a) [a, b] = [b, a];
+        symbol = "−"; answer = a - b;
+      } else if (op === "mul") {
+        a = randomInt(cfg.mul[0], cfg.mul[1]);
+        b = randomInt(cfg.mul[0], cfg.mul[1]);
+        symbol = "×"; answer = a * b;
+      } else {
+        const divisor = randomInt(cfg.divD[0], cfg.divD[1]);
+        const quotient = randomInt(cfg.divQ[0], cfg.divQ[1]);
+        a = divisor * quotient; b = divisor;
+        symbol = "÷"; answer = quotient;
+      }
+      return { text: `${a} ${symbol} ${b} = ?`, answer, options: buildOptions(answer) };
     }
 
     const op = pickOperation();
@@ -230,7 +273,6 @@
       easy: { addSub: [1, 12], mul: [2, 9], divQ: [2, 9], divD: [2, 9] },
       medium: { addSub: [5, 35], mul: [3, 12], divQ: [2, 12], divD: [2, 12] },
       hard: { addSub: [15, 99], mul: [6, 19], divQ: [4, 20], divD: [3, 15] },
-      bruno: { addSub: [180, 2950], mul: [18, 97], divQ: [15, 65], divD: [12, 39] },
     };
     const cfg = ranges[state.difficulty];
 
@@ -320,9 +362,13 @@
     questionBox.classList.remove("is-correct", "is-wrong");
     feedbackLine.textContent = "";
     feedbackLine.className = "feedback-line";
-    questionTag.textContent = isBruno
-      ? `Questão ${state.questionNumber} • 💀 Bruno`
-      : `Questão ${state.questionNumber}`;
+    if (isBruno) {
+      const q = state.questionNumber;
+      const phase = q <= 2 ? " • 😌 Aquecimento" : q === 3 ? " • ☠️ ARMADILHA" : " • 💀 Bruno";
+      questionTag.textContent = `Questão ${q}${phase}`;
+    } else {
+      questionTag.textContent = `Questão ${state.questionNumber}`;
+    }
     questionTag.classList.toggle("is-bruno", isBruno);
     equationText.textContent = state.currentQuestion.text;
     equationText.classList.toggle("is-long", state.currentQuestion.text.length > 14);
