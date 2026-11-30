@@ -180,12 +180,54 @@
     return ops[randomInt(0, ops.length - 1)];
   }
 
+  function generateBrunoComboQuestion() {
+    const pattern = randomInt(0, 2);
+    let text = "";
+    let answer = 0;
+
+    if (pattern === 0) {
+      // a × b + c
+      const a = randomInt(14, 48);
+      const b = randomInt(12, 35);
+      const c = randomInt(50, 450);
+      text = `${a} × ${b} + ${c} = ?`;
+      answer = a * b + c;
+    } else if (pattern === 1) {
+      // a × b − c (always non-negative)
+      const a = randomInt(16, 52);
+      const b = randomInt(12, 36);
+      const product = a * b;
+      const c = randomInt(25, Math.min(480, product - 10));
+      text = `${a} × ${b} − ${c} = ?`;
+      answer = product - c;
+    } else {
+      // a ÷ b + c (exact division)
+      const divisor = randomInt(9, 25);
+      const quotient = randomInt(12, 45);
+      const a = divisor * quotient;
+      const c = randomInt(35, 380);
+      text = `${a} ÷ ${divisor} + ${c} = ?`;
+      answer = quotient + c;
+    }
+
+    return {
+      text,
+      answer,
+      options: buildOptions(answer),
+    };
+  }
+
   function generateQuestion() {
+    if (state.difficulty === "bruno" && state.operation === "all" && Math.random() < 0.45) {
+      return generateBrunoComboQuestion();
+    }
+
     const op = pickOperation();
     const ranges = {
       easy: { addSub: [1, 12], mul: [2, 9], divQ: [2, 9], divD: [2, 9] },
       medium: { addSub: [5, 35], mul: [3, 12], divQ: [2, 12], divD: [2, 12] },
       hard: { addSub: [15, 99], mul: [6, 19], divQ: [4, 20], divD: [3, 15] },
+      bruno: { addSub: [180, 2950], mul: [18, 97], divQ: [15, 65], divD: [12, 39] },
     };
     const cfg = ranges[state.difficulty];
 
@@ -230,7 +272,10 @@
 
   function buildOptions(answer) {
     const set = new Set([answer]);
-    const offsets = [-10, -5, -3, -2, -1, 1, 2, 3, 5, 10];
+    const offsets =
+      answer >= 100
+        ? [-100, -30, -20, -10, -3, -2, -1, 1, 2, 3, 10, 20, 30, 100]
+        : [-10, -5, -3, -2, -1, 1, 2, 3, 5, 10];
     let safety = 0;
 
     while (set.size < 4 && safety < 50) {
@@ -262,8 +307,13 @@
     questionBox.classList.remove("is-correct", "is-wrong");
     feedbackLine.textContent = "";
     feedbackLine.className = "feedback-line";
-    questionTag.textContent = `Questão ${state.questionNumber}`;
+    const isBruno = state.difficulty === "bruno";
+    questionTag.textContent = isBruno
+      ? `Questão ${state.questionNumber} • 💀 Bruno`
+      : `Questão ${state.questionNumber}`;
+    questionTag.classList.toggle("is-bruno", isBruno);
     equationText.textContent = state.currentQuestion.text;
+    equationText.classList.toggle("is-long", state.currentQuestion.text.length > 14);
 
     if (state.inputMode === "options") {
       optionsGrid.classList.remove("is-hidden");
@@ -322,8 +372,9 @@
       if (state.streak > state.bestStreak) {
         state.bestStreak = state.streak;
       }
+      const basePoints = state.difficulty === "bruno" ? 20 : 10;
       const streakBonus = Math.min(state.streak - 1, 5) * 2;
-      const earned = 10 + streakBonus;
+      const earned = basePoints + streakBonus;
       state.score += earned;
 
       questionBox.classList.add("is-correct");
