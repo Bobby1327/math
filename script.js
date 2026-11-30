@@ -30,11 +30,35 @@
   };
 
   // Elements
+  const homeScreen    = document.getElementById("screen-home");
+  const mathShell     = document.getElementById("math-game-shell");
+  const openMathBtn   = document.getElementById("open-math-btn");
+  const backHomeBtn   = document.getElementById("back-home-btn");
+  const backHomeResultBtn = document.getElementById("back-home-result-btn");
+
   const screens = {
-    setup: document.getElementById("screen-setup"),
-    play: document.getElementById("screen-play"),
+    setup:  document.getElementById("screen-setup"),
+    play:   document.getElementById("screen-play"),
     result: document.getElementById("screen-result"),
   };
+
+  // ── Home navigation ──────────────────────────────────
+  function showHome() {
+    if (state.isPlaying) finishGame("quit");
+    homeScreen.classList.add("is-active");
+    mathShell.classList.add("is-hidden");
+  }
+
+  function openMathGame() {
+    homeScreen.classList.remove("is-active");
+    mathShell.classList.remove("is-hidden");
+    showScreen("setup");
+  }
+
+  openMathBtn.addEventListener("click", openMathGame);
+  backHomeBtn.addEventListener("click", showHome);
+  backHomeResultBtn.addEventListener("click", showHome);
+  // ─────────────────────────────────────────────────────
 
   const bestScoreBadge = document.getElementById("best-score-badge");
   const soundToggleBtn = document.getElementById("sound-toggle");
