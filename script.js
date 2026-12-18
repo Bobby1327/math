@@ -178,9 +178,13 @@
     bestScoreBadge.textContent = String(state.bestScore);
   }
 
+  function t(key, ...args) {
+    return window.KlyveI18n ? window.KlyveI18n.t(key, ...args) : key;
+  }
+
   function updateSoundUI() {
     soundToggleBtn.textContent = state.soundEnabled ? "🔊" : "🔇";
-    soundToggleBtn.title = state.soundEnabled ? "Som ligado" : "Som desligado";
+    soundToggleBtn.title = state.soundEnabled ? t("soundOn") : t("soundOff");
   }
 
   function showScreen(name) {
@@ -388,10 +392,16 @@
     feedbackLine.className = "feedback-line";
     if (isBruno) {
       const q = state.questionNumber;
-      const phase = q <= 2 ? " • 😌 Aquecimento" : q === 3 ? " • ☠️ ARMADILHA" : " • 💀 Bruno";
-      questionTag.textContent = `Questão ${q}${phase}`;
+      const isEn = window.KlyveI18n && window.KlyveI18n.getLang() === "en";
+      const phase =
+        q <= 2
+          ? isEn ? " • 😌 Warmup" : " • 😌 Aquecimento"
+          : q === 3
+          ? isEn ? " • ☠️ TRAP" : " • ☠️ ARMADILHA"
+          : " • 💀 Bruno";
+      questionTag.textContent = `${t("questionN", q)}${phase}`;
     } else {
-      questionTag.textContent = `Questão ${state.questionNumber}`;
+      questionTag.textContent = t("questionN", state.questionNumber);
     }
     questionTag.classList.toggle("is-bruno", isBruno);
     equationText.textContent = state.currentQuestion.text;
@@ -400,8 +410,7 @@
     if (state.inputMode === "options") {
       optionsGrid.classList.remove("is-hidden");
       typeForm.classList.add("is-hidden");
-      controlsHint.innerHTML =
-        "Dica: você pode usar as teclas <strong>1</strong>, <strong>2</strong>, <strong>3</strong> e <strong>4</strong> no teclado.";
+      controlsHint.innerHTML = t("keysHint");
 
       optionButtons.forEach((btn, idx) => {
         const val = state.currentQuestion.options[idx];
@@ -413,8 +422,7 @@
     } else {
       optionsGrid.classList.add("is-hidden");
       typeForm.classList.remove("is-hidden");
-      controlsHint.innerHTML =
-        "Dica: digite o número e aperte <strong>Enter</strong> para enviar.";
+      controlsHint.innerHTML = t("typeHint");
       answerInput.value = "";
       answerInput.disabled = false;
       answerInput.focus();
@@ -430,7 +438,8 @@
 
     if (hasTimer) {
       const maxSeconds = isBruno ? BRUNO_QUESTION_SECONDS : ROUND_DURATION_SECONDS;
-      hudTimerLabel.textContent = isBruno ? "Por questão" : "Tempo";
+      const isEn = window.KlyveI18n && window.KlyveI18n.getLang() === "en";
+      hudTimerLabel.textContent = isBruno ? (isEn ? "Per question" : "Por questão") : t("time");
       hudTimerBox.classList.remove("is-hidden");
       timerBarWrap.classList.remove("is-hidden");
       hudTimer.textContent = `${state.timeLeft}s`;
@@ -484,7 +493,7 @@
       state.score += earned;
 
       questionBox.classList.add("is-correct");
-      feedbackLine.textContent = `Acertou! +${earned} pontos`;
+      feedbackLine.textContent = t("mathCorrect", earned);
       feedbackLine.classList.add("is-correct");
       playTone("correct");
     } else {
@@ -493,8 +502,8 @@
 
       questionBox.classList.add("is-wrong");
       feedbackLine.textContent = isBruno
-        ? `Ops! A resposta certa era ${correctAnswer}. Fim de jogo!`
-        : `Ops! A resposta certa era ${correctAnswer}.`;
+        ? t("mathWrongBruno", correctAnswer)
+        : t("mathWrong", correctAnswer);
       feedbackLine.classList.add("is-wrong");
       playTone("wrong");
     }
@@ -529,7 +538,7 @@
           state.streak = 0;
 
           questionBox.classList.add("is-wrong");
-          feedbackLine.textContent = `Tempo esgotado! A resposta certa era ${state.currentQuestion.answer}.`;
+          feedbackLine.textContent = t("mathTimeBruno");
           feedbackLine.classList.add("is-wrong");
           playTone("wrong");
           revealAnswerState(null, false);
@@ -590,22 +599,22 @@
 
     if (reason === "bruno-wrong") {
       resultEmoji.textContent = "💀";
-      resultMessage.textContent = "Você errou no Modo Bruno! Fim de jogo!";
+      resultMessage.textContent = t("mathWrongBruno", state.currentQuestion ? state.currentQuestion.answer : "");
     } else if (reason === "bruno-timeout") {
       resultEmoji.textContent = "⏱️";
-      resultMessage.textContent = "O tempo acabou no Modo Bruno! Fim de jogo!";
+      resultMessage.textContent = t("mathTimeBruno");
     } else if (accuracy >= 90 && state.correctCount >= 8) {
       resultEmoji.textContent = "🏆";
-      resultMessage.textContent = "Incrível! Você é um gênio das contas!";
+      resultMessage.textContent = t("mathResGreat");
     } else if (accuracy >= 70 && state.correctCount >= 4) {
       resultEmoji.textContent = "🌟";
-      resultMessage.textContent = "Mandou muito bem! Ótimo raciocínio!";
+      resultMessage.textContent = t("mathResGood");
     } else if (total === 0) {
       resultEmoji.textContent = "👋";
-      resultMessage.textContent = "Partida encerrada. Que tal tentar uma rodada?";
+      resultMessage.textContent = t("mathResZero");
     } else {
       resultEmoji.textContent = "💪";
-      resultMessage.textContent = "Bom treino! Continue praticando para bater o recorde!";
+      resultMessage.textContent = t("mathResOk");
     }
 
     playTone("finish");
@@ -667,6 +676,16 @@
       handleAnswer(Number(optionButtons[idx].dataset.value), optionButtons[idx]);
     }
   });
+
+  if (window.KlyveI18n) {
+    window.KlyveI18n.onChange(() => {
+      updateSoundUI();
+      if (state.isPlaying) {
+        updateHUD();
+        controlsHint.innerHTML = state.inputMode === "options" ? t("keysHint") : t("typeHint");
+      }
+    });
+  }
 
   loadPreferences();
 })();

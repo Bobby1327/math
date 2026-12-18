@@ -3,63 +3,94 @@
 
   const STORAGE_KEY_BEST = "klyve_geo_recorde_v1";
   const STORAGE_KEY_SOUND = "conta_rapida_som_v1";
-  const ROUND_DURATION_SECONDS = 60;
+  const DURATION_BY_DIFFICULTY = {
+    easy: 60,
+    medium: 50,
+    hard: 45,
+  };
 
-  // Educational dataset: country, capital, flag emoji, continent, difficulty tier
+  function t(key, ...args) {
+    return window.KlyveI18n ? window.KlyveI18n.t(key, ...args) : key;
+  }
+
+  function lang() {
+    return window.KlyveI18n ? window.KlyveI18n.getLang() : "pt-BR";
+  }
+
+  // Bilingual educational dataset
   const COUNTRIES = [
-    // Easy: widely known countries
-    { country: "Brasil", capital: "Brasília", flag: "🇧🇷", continent: "América do Sul", tier: "easy" },
-    { country: "Argentina", capital: "Buenos Aires", flag: "🇦🇷", continent: "América do Sul", tier: "easy" },
-    { country: "Estados Unidos", capital: "Washington, D.C.", flag: "🇺🇸", continent: "América do Norte", tier: "easy" },
-    { country: "Canadá", capital: "Ottawa", flag: "🇨🇦", continent: "América do Norte", tier: "easy" },
-    { country: "México", capital: "Cidade do México", flag: "🇲🇽", continent: "América do Norte", tier: "easy" },
-    { country: "Portugal", capital: "Lisboa", flag: "🇵🇹", continent: "Europa", tier: "easy" },
-    { country: "Espanha", capital: "Madri", flag: "🇪🇸", continent: "Europa", tier: "easy" },
-    { country: "França", capital: "Paris", flag: "🇫🇷", continent: "Europa", tier: "easy" },
-    { country: "Itália", capital: "Roma", flag: "🇮🇹", continent: "Europa", tier: "easy" },
-    { country: "Alemanha", capital: "Berlim", flag: "🇩🇪", continent: "Europa", tier: "easy" },
-    { country: "Reino Unido", capital: "Londres", flag: "🇬🇧", continent: "Europa", tier: "easy" },
-    { country: "Japão", capital: "Tóquio", flag: "🇯🇵", continent: "Ásia", tier: "easy" },
-    { country: "China", capital: "Pequim", flag: "🇨🇳", continent: "Ásia", tier: "easy" },
-    { country: "Egito", capital: "Cairo", flag: "🇪🇬", continent: "África", tier: "easy" },
-    { country: "Austrália", capital: "Camberra", flag: "🇦🇺", continent: "Oceania", tier: "easy" },
-    { country: "Rússia", capital: "Moscou", flag: "🇷🇺", continent: "Europa/Ásia", tier: "easy" },
+    // Easy
+    { flag: "🇧🇷", tier: "easy", "pt-BR": { country: "Brasil", capital: "Brasília", continent: "América do Sul" }, en: { country: "Brazil", capital: "Brasília", continent: "South America" } },
+    { flag: "🇦🇷", tier: "easy", "pt-BR": { country: "Argentina", capital: "Buenos Aires", continent: "América do Sul" }, en: { country: "Argentina", capital: "Buenos Aires", continent: "South America" } },
+    { flag: "🇺🇸", tier: "easy", "pt-BR": { country: "Estados Unidos", capital: "Washington, D.C.", continent: "América do Norte" }, en: { country: "United States", capital: "Washington, D.C.", continent: "North America" } },
+    { flag: "🇨🇦", tier: "easy", "pt-BR": { country: "Canadá", capital: "Ottawa", continent: "América do Norte" }, en: { country: "Canada", capital: "Ottawa", continent: "North America" } },
+    { flag: "🇲🇽", tier: "easy", "pt-BR": { country: "México", capital: "Cidade do México", continent: "América do Norte" }, en: { country: "Mexico", capital: "Mexico City", continent: "North America" } },
+    { flag: "🇵🇹", tier: "easy", "pt-BR": { country: "Portugal", capital: "Lisboa", continent: "Europa" }, en: { country: "Portugal", capital: "Lisbon", continent: "Europe" } },
+    { flag: "🇪🇸", tier: "easy", "pt-BR": { country: "Espanha", capital: "Madri", continent: "Europa" }, en: { country: "Spain", capital: "Madrid", continent: "Europe" } },
+    { flag: "🇫🇷", tier: "easy", "pt-BR": { country: "França", capital: "Paris", continent: "Europa" }, en: { country: "France", capital: "Paris", continent: "Europe" } },
+    { flag: "🇮🇹", tier: "easy", "pt-BR": { country: "Itália", capital: "Roma", continent: "Europa" }, en: { country: "Italy", capital: "Rome", continent: "Europe" } },
+    { flag: "🇩🇪", tier: "easy", "pt-BR": { country: "Alemanha", capital: "Berlim", continent: "Europa" }, en: { country: "Germany", capital: "Berlin", continent: "Europe" } },
+    { flag: "🇬🇧", tier: "easy", "pt-BR": { country: "Reino Unido", capital: "Londres", continent: "Europa" }, en: { country: "United Kingdom", capital: "London", continent: "Europe" } },
+    { flag: "🇯🇵", tier: "easy", "pt-BR": { country: "Japão", capital: "Tóquio", continent: "Ásia" }, en: { country: "Japan", capital: "Tokyo", continent: "Asia" } },
+    { flag: "🇨🇳", tier: "easy", "pt-BR": { country: "China", capital: "Pequim", continent: "Ásia" }, en: { country: "China", capital: "Beijing", continent: "Asia" } },
+    { flag: "🇪🇬", tier: "easy", "pt-BR": { country: "Egito", capital: "Cairo", continent: "África" }, en: { country: "Egypt", capital: "Cairo", continent: "Africa" } },
+    { flag: "🇦🇺", tier: "easy", "pt-BR": { country: "Austrália", capital: "Camberra", continent: "Oceania" }, en: { country: "Australia", capital: "Canberra", continent: "Oceania" } },
+    { flag: "🇷🇺", tier: "easy", "pt-BR": { country: "Rússia", capital: "Moscou", continent: "Europa" }, en: { country: "Russia", capital: "Moscow", continent: "Europe" } },
 
-    // Medium: intermediate world geography
-    { country: "Chile", capital: "Santiago", flag: "🇨🇱", continent: "América do Sul", tier: "medium" },
-    { country: "Colômbia", capital: "Bogotá", flag: "🇨🇴", continent: "América do Sul", tier: "medium" },
-    { country: "Peru", capital: "Lima", flag: "🇵🇪", continent: "América do Sul", tier: "medium" },
-    { country: "Uruguai", capital: "Montevidéu", flag: "🇺🇾", continent: "América do Sul", tier: "medium" },
-    { country: "Grécia", capital: "Atenas", flag: "🇬🇷", continent: "Europa", tier: "medium" },
-    { country: "Países Baixos", capital: "Amsterdã", flag: "🇳🇱", continent: "Europa", tier: "medium" },
-    { country: "Suíça", capital: "Berna", flag: "🇨🇭", continent: "Europa", tier: "medium" },
-    { country: "Suécia", capital: "Estocolmo", flag: "🇸🇪", continent: "Europa", tier: "medium" },
-    { country: "Noruega", capital: "Oslo", flag: "🇳🇴", continent: "Europa", tier: "medium" },
-    { country: "Coreia do Sul", capital: "Seul", flag: "🇰🇷", continent: "Ásia", tier: "medium" },
-    { country: "Índia", capital: "Nova Délhi", flag: "🇮🇳", continent: "Ásia", tier: "medium" },
-    { country: "Turquia", capital: "Ancara", flag: "🇹🇷", continent: "Ásia/Europa", tier: "medium" },
-    { country: "África do Sul", capital: "Pretória", flag: "🇿🇦", continent: "África", tier: "medium" },
-    { country: "Marrocos", capital: "Rabat", flag: "🇲🇦", continent: "África", tier: "medium" },
-    { country: "Nova Zelândia", capital: "Wellington", flag: "🇳🇿", continent: "Oceania", tier: "medium" },
-    { country: "Irlanda", capital: "Dublin", flag: "🇮🇪", continent: "Europa", tier: "medium" },
+    // Medium
+    { flag: "🇨🇱", tier: "medium", "pt-BR": { country: "Chile", capital: "Santiago", continent: "América do Sul" }, en: { country: "Chile", capital: "Santiago", continent: "South America" } },
+    { flag: "🇨🇴", tier: "medium", "pt-BR": { country: "Colômbia", capital: "Bogotá", continent: "América do Sul" }, en: { country: "Colombia", capital: "Bogotá", continent: "South America" } },
+    { flag: "🇵🇪", tier: "medium", "pt-BR": { country: "Peru", capital: "Lima", continent: "América do Sul" }, en: { country: "Peru", capital: "Lima", continent: "South America" } },
+    { flag: "🇺🇾", tier: "medium", "pt-BR": { country: "Uruguai", capital: "Montevidéu", continent: "América do Sul" }, en: { country: "Uruguay", capital: "Montevideo", continent: "South America" } },
+    { flag: "🇵🇾", tier: "medium", "pt-BR": { country: "Paraguai", capital: "Assunção", continent: "América do Sul" }, en: { country: "Paraguay", capital: "Asunción", continent: "South America" } },
+    { flag: "🇬🇷", tier: "medium", "pt-BR": { country: "Grécia", capital: "Atenas", continent: "Europa" }, en: { country: "Greece", capital: "Athens", continent: "Europe" } },
+    { flag: "🇳🇱", tier: "medium", "pt-BR": { country: "Países Baixos", capital: "Amsterdã", continent: "Europa" }, en: { country: "Netherlands", capital: "Amsterdam", continent: "Europe" } },
+    { flag: "🇨🇭", tier: "medium", "pt-BR": { country: "Suíça", capital: "Berna", continent: "Europa" }, en: { country: "Switzerland", capital: "Bern", continent: "Europe" } },
+    { flag: "🇸🇪", tier: "medium", "pt-BR": { country: "Suécia", capital: "Estocolmo", continent: "Europa" }, en: { country: "Sweden", capital: "Stockholm", continent: "Europe" } },
+    { flag: "🇳🇴", tier: "medium", "pt-BR": { country: "Noruega", capital: "Oslo", continent: "Europa" }, en: { country: "Norway", capital: "Oslo", continent: "Europe" } },
+    { flag: "🇩🇰", tier: "medium", "pt-BR": { country: "Dinamarca", capital: "Copenhague", continent: "Europa" }, en: { country: "Denmark", capital: "Copenhagen", continent: "Europe" } },
+    { flag: "🇦🇹", tier: "medium", "pt-BR": { country: "Áustria", capital: "Viena", continent: "Europa" }, en: { country: "Austria", capital: "Vienna", continent: "Europe" } },
+    { flag: "🇧🇪", tier: "medium", "pt-BR": { country: "Bélgica", capital: "Bruxelas", continent: "Europa" }, en: { country: "Belgium", capital: "Brussels", continent: "Europe" } },
+    { flag: "🇮🇪", tier: "medium", "pt-BR": { country: "Irlanda", capital: "Dublin", continent: "Europa" }, en: { country: "Ireland", capital: "Dublin", continent: "Europe" } },
+    { flag: "🇰🇷", tier: "medium", "pt-BR": { country: "Coreia do Sul", capital: "Seul", continent: "Ásia" }, en: { country: "South Korea", capital: "Seoul", continent: "Asia" } },
+    { flag: "🇮🇳", tier: "medium", "pt-BR": { country: "Índia", capital: "Nova Délhi", continent: "Ásia" }, en: { country: "India", capital: "New Delhi", continent: "Asia" } },
+    { flag: "🇹🇷", tier: "medium", "pt-BR": { country: "Turquia", capital: "Ancara", continent: "Ásia" }, en: { country: "Turkey", capital: "Ankara", continent: "Asia" } },
+    { flag: "🇿🇦", tier: "medium", "pt-BR": { country: "África do Sul", capital: "Pretória", continent: "África" }, en: { country: "South Africa", capital: "Pretoria", continent: "Africa" } },
+    { flag: "🇲🇦", tier: "medium", "pt-BR": { country: "Marrocos", capital: "Rabat", continent: "África" }, en: { country: "Morocco", capital: "Rabat", continent: "Africa" } },
+    { flag: "🇳🇿", tier: "medium", "pt-BR": { country: "Nova Zelândia", capital: "Wellington", continent: "Oceania" }, en: { country: "New Zealand", capital: "Wellington", continent: "Oceania" } },
 
-    // Hard: trickier capitals & flags
-    { country: "Islândia", capital: "Reykjavík", flag: "🇮🇸", continent: "Europa", tier: "hard" },
-    { country: "Finlândia", capital: "Helsinque", flag: "🇫🇮", continent: "Europa", tier: "hard" },
-    { country: "Hungria", capital: "Budapeste", flag: "🇭🇺", continent: "Europa", tier: "hard" },
-    { country: "República Tcheca", capital: "Praga", flag: "🇨🇿", continent: "Europa", tier: "hard" },
-    { country: "Tailândia", capital: "Bangkok", flag: "🇹🇭", continent: "Ásia", tier: "hard" },
-    { country: "Vietnã", capital: "Hanói", flag: "🇻🇳", continent: "Ásia", tier: "hard" },
-    { country: "Indonésia", capital: "Jacarta", flag: "🇮🇩", continent: "Ásia", tier: "hard" },
-    { country: "Quênia", capital: "Nairóbi", flag: "🇰🇪", continent: "África", tier: "hard" },
-    { country: "Nigéria", capital: "Abuja", flag: "🇳🇬", continent: "África", tier: "hard" },
-    { country: "Etiópia", capital: "Adis Abeba", flag: "🇪🇹", continent: "África", tier: "hard" },
-    { country: "Cazaquistão", capital: "Astana", flag: "🇰🇿", continent: "Ásia", tier: "hard" },
-    { country: "Equador", capital: "Quito", flag: "🇪🇨", continent: "América do Sul", tier: "hard" },
-    { country: "Bolívia", capital: "Sucre", flag: "🇧🇴", continent: "América do Sul", tier: "hard" },
-    { country: "Croácia", capital: "Zagreb", flag: "🇭🇷", continent: "Europa", tier: "hard" },
-    { country: "Filipinas", capital: "Manila", flag: "🇵🇭", continent: "Ásia", tier: "hard" },
-    { country: "Polônia", capital: "Varsóvia", flag: "🇵🇱", continent: "Europa", tier: "hard" },
+    // Hard: trickier capitals, similar flags, and less obvious countries
+    { flag: "🇮🇸", tier: "hard", "pt-BR": { country: "Islândia", capital: "Reykjavík", continent: "Europa" }, en: { country: "Iceland", capital: "Reykjavík", continent: "Europe" } },
+    { flag: "🇫🇮", tier: "hard", "pt-BR": { country: "Finlândia", capital: "Helsinque", continent: "Europa" }, en: { country: "Finland", capital: "Helsinki", continent: "Europe" } },
+    { flag: "🇭🇺", tier: "hard", "pt-BR": { country: "Hungria", capital: "Budapeste", continent: "Europa" }, en: { country: "Hungary", capital: "Budapest", continent: "Europe" } },
+    { flag: "🇨🇿", tier: "hard", "pt-BR": { country: "República Tcheca", capital: "Praga", continent: "Europa" }, en: { country: "Czechia", capital: "Prague", continent: "Europe" } },
+    { flag: "🇵🇱", tier: "hard", "pt-BR": { country: "Polônia", capital: "Varsóvia", continent: "Europa" }, en: { country: "Poland", capital: "Warsaw", continent: "Europe" } },
+    { flag: "🇭🇷", tier: "hard", "pt-BR": { country: "Croácia", capital: "Zagreb", continent: "Europa" }, en: { country: "Croatia", capital: "Zagreb", continent: "Europe" } },
+    { flag: "🇪🇪", tier: "hard", "pt-BR": { country: "Estônia", capital: "Tallinn", continent: "Europa" }, en: { country: "Estonia", capital: "Tallinn", continent: "Europe" } },
+    { flag: "🇱🇻", tier: "hard", "pt-BR": { country: "Letônia", capital: "Riga", continent: "Europa" }, en: { country: "Latvia", capital: "Riga", continent: "Europe" } },
+    { flag: "🇱🇹", tier: "hard", "pt-BR": { country: "Lituânia", capital: "Vilnius", continent: "Europa" }, en: { country: "Lithuania", capital: "Vilnius", continent: "Europe" } },
+    { flag: "🇸🇮", tier: "hard", "pt-BR": { country: "Eslovênia", capital: "Liubliana", continent: "Europa" }, en: { country: "Slovenia", capital: "Ljubljana", continent: "Europe" } },
+    { flag: "🇸🇰", tier: "hard", "pt-BR": { country: "Eslováquia", capital: "Bratislava", continent: "Europa" }, en: { country: "Slovakia", capital: "Bratislava", continent: "Europe" } },
+    { flag: "🇹🇭", tier: "hard", "pt-BR": { country: "Tailândia", capital: "Bangkok", continent: "Ásia" }, en: { country: "Thailand", capital: "Bangkok", continent: "Asia" } },
+    { flag: "🇻🇳", tier: "hard", "pt-BR": { country: "Vietnã", capital: "Hanói", continent: "Ásia" }, en: { country: "Vietnam", capital: "Hanoi", continent: "Asia" } },
+    { flag: "🇮🇩", tier: "hard", "pt-BR": { country: "Indonésia", capital: "Jacarta", continent: "Ásia" }, en: { country: "Indonesia", capital: "Jakarta", continent: "Asia" } },
+    { flag: "🇵🇭", tier: "hard", "pt-BR": { country: "Filipinas", capital: "Manila", continent: "Ásia" }, en: { country: "Philippines", capital: "Manila", continent: "Asia" } },
+    { flag: "🇰🇿", tier: "hard", "pt-BR": { country: "Cazaquistão", capital: "Astana", continent: "Ásia" }, en: { country: "Kazakhstan", capital: "Astana", continent: "Asia" } },
+    { flag: "🇺🇿", tier: "hard", "pt-BR": { country: "Uzbequistão", capital: "Tashkent", continent: "Ásia" }, en: { country: "Uzbekistan", capital: "Tashkent", continent: "Asia" } },
+    { flag: "🇱🇦", tier: "hard", "pt-BR": { country: "Laos", capital: "Vientiane", continent: "Ásia" }, en: { country: "Laos", capital: "Vientiane", continent: "Asia" } },
+    { flag: "🇧🇹", tier: "hard", "pt-BR": { country: "Butão", capital: "Thimphu", continent: "Ásia" }, en: { country: "Bhutan", capital: "Thimphu", continent: "Asia" } },
+    { flag: "🇬🇪", tier: "hard", "pt-BR": { country: "Geórgia", capital: "Tbilisi", continent: "Ásia" }, en: { country: "Georgia", capital: "Tbilisi", continent: "Asia" } },
+    { flag: "🇦🇲", tier: "hard", "pt-BR": { country: "Armênia", capital: "Yerevan", continent: "Ásia" }, en: { country: "Armenia", capital: "Yerevan", continent: "Asia" } },
+    { flag: "🇰🇪", tier: "hard", "pt-BR": { country: "Quênia", capital: "Nairóbi", continent: "África" }, en: { country: "Kenya", capital: "Nairobi", continent: "Africa" } },
+    { flag: "🇳🇬", tier: "hard", "pt-BR": { country: "Nigéria", capital: "Abuja", continent: "África" }, en: { country: "Nigeria", capital: "Abuja", continent: "Africa" } },
+    { flag: "🇪🇹", tier: "hard", "pt-BR": { country: "Etiópia", capital: "Adis Abeba", continent: "África" }, en: { country: "Ethiopia", capital: "Addis Ababa", continent: "Africa" } },
+    { flag: "🇸🇳", tier: "hard", "pt-BR": { country: "Senegal", capital: "Dacar", continent: "África" }, en: { country: "Senegal", capital: "Dakar", continent: "Africa" } },
+    { flag: "🇬🇭", tier: "hard", "pt-BR": { country: "Gana", capital: "Acra", continent: "África" }, en: { country: "Ghana", capital: "Accra", continent: "Africa" } },
+    { flag: "🇹🇿", tier: "hard", "pt-BR": { country: "Tanzânia", capital: "Dodoma", continent: "África" }, en: { country: "Tanzania", capital: "Dodoma", continent: "Africa" } },
+    { flag: "🇳🇦", tier: "hard", "pt-BR": { country: "Namíbia", capital: "Windhoek", continent: "África" }, en: { country: "Namibia", capital: "Windhoek", continent: "Africa" } },
+    { flag: "🇪🇨", tier: "hard", "pt-BR": { country: "Equador", capital: "Quito", continent: "América do Sul" }, en: { country: "Ecuador", capital: "Quito", continent: "South America" } },
+    { flag: "🇧🇴", tier: "hard", "pt-BR": { country: "Bolívia", capital: "Sucre", continent: "América do Sul" }, en: { country: "Bolivia", capital: "Sucre", continent: "South America" } },
+    { flag: "🇸🇷", tier: "hard", "pt-BR": { country: "Suriname", capital: "Paramaribo", continent: "América do Sul" }, en: { country: "Suriname", capital: "Paramaribo", continent: "South America" } },
   ];
 
   const state = {
@@ -75,13 +106,14 @@
     streak: 0,
     bestStreak: 0,
     questionNumber: 0,
-    timeLeft: ROUND_DURATION_SECONDS,
+    timeLeft: 60,
+    roundDuration: 60,
     timerId: null,
     advanceTimeoutId: null,
     isLocked: false,
     isPlaying: false,
     currentQuestion: null,
-    lastCountryName: null,
+    lastFlag: null,
   };
 
   // Elements
@@ -99,6 +131,7 @@
 
   const bestScoreBadge = document.getElementById("geo-best-score-badge");
   const soundToggleBtn = document.getElementById("geo-sound-toggle");
+  const timedBtn = document.getElementById("geo-timed-btn");
   const startBtn = document.getElementById("geo-start-btn");
   const quitBtn = document.getElementById("geo-quit-btn");
   const playAgainBtn = document.getElementById("geo-play-again-btn");
@@ -194,6 +227,7 @@
     }
     updateBestScoreUI();
     updateSoundUI();
+    updateTimedButtonLabel();
   }
 
   function saveBestScore(value) {
@@ -212,7 +246,13 @@
 
   function updateSoundUI() {
     soundToggleBtn.textContent = state.soundEnabled ? "🔊" : "🔇";
-    soundToggleBtn.title = state.soundEnabled ? "Som ligado" : "Som desligado";
+    soundToggleBtn.title = state.soundEnabled ? t("soundOn") : t("soundOff");
+  }
+
+  function updateTimedButtonLabel() {
+    const secs = DURATION_BY_DIFFICULTY[state.difficulty] || 60;
+    const key = secs === 45 ? "geoTimed45" : secs === 50 ? "geoTimed50" : "geoTimed60";
+    timedBtn.textContent = t(key);
   }
 
   function showScreen(name) {
@@ -256,16 +296,37 @@
       return COUNTRIES.filter((c) => c.tier === "easy");
     }
     if (state.difficulty === "medium") {
-      return COUNTRIES.filter((c) => c.tier === "easy" || c.tier === "medium");
+      return COUNTRIES.filter((c) => c.tier === "medium");
     }
-    return COUNTRIES;
+    return COUNTRIES.filter((c) => c.tier === "hard");
+  }
+
+  function pickDistractors(target, pool) {
+    // Prefer same-continent distractors on medium/hard so options are trickier
+    const sameContinent = shuffle(
+      COUNTRIES.filter(
+        (c) =>
+          c.flag !== target.flag &&
+          c["pt-BR"].continent === target["pt-BR"].continent &&
+          (state.difficulty === "easy" ? c.tier === "easy" : c.tier !== "easy")
+      )
+    );
+    const fallbackPool = shuffle(pool.filter((c) => c.flag !== target.flag));
+    const combined = [...sameContinent];
+    for (const item of fallbackPool) {
+      if (combined.length >= 3) break;
+      if (!combined.some((x) => x.flag === item.flag)) {
+        combined.push(item);
+      }
+    }
+    return combined.slice(0, 3);
   }
 
   function generateQuestion() {
     const pool = getPool();
-    const candidates = pool.filter((c) => c.country !== state.lastCountryName);
+    const candidates = pool.filter((c) => c.flag !== state.lastFlag);
     const target = candidates[Math.floor(Math.random() * candidates.length)] || pool[0];
-    state.lastCountryName = target.country;
+    state.lastFlag = target.flag;
 
     const kind =
       state.topic === "mixed"
@@ -274,27 +335,40 @@
           : "flags"
         : state.topic;
 
-    const distractors = shuffle(pool.filter((c) => c.country !== target.country)).slice(0, 3);
+    const distractors = pickDistractors(target, pool);
+    const optionEntries = shuffle([target, ...distractors]);
 
-    if (kind === "capitals") {
-      const options = shuffle([target.capital, ...distractors.map((d) => d.capital)]);
-      return {
-        flag: target.flag,
-        prompt: `Qual é a capital de ${target.country}?`,
-        correctAnswer: target.capital,
-        options,
-        fact: `${target.capital} é a capital de ${target.country} (${target.continent}).`,
-      };
-    }
-
-    const options = shuffle([target.country, ...distractors.map((d) => d.country)]);
     return {
-      flag: target.flag,
-      prompt: "De qual país é esta bandeira?",
-      correctAnswer: target.country,
-      options,
-      fact: `Bandeira de ${target.country} — capital ${target.capital} (${target.continent}).`,
+      target,
+      kind,
+      optionEntries,
     };
+  }
+
+  function renderCurrentQuestionText() {
+    const q = state.currentQuestion;
+    if (!q) return;
+    const l = lang();
+    const targetData = q.target[l];
+
+    questionTag.textContent = t("questionN", state.questionNumber);
+    flagDisplay.textContent = q.target.flag;
+
+    if (q.kind === "capitals") {
+      promptText.textContent = t("geoPromptCapital", targetData.country);
+      optionButtons.forEach((btn, idx) => {
+        const entry = q.optionEntries[idx];
+        btn.dataset.value = entry.flag;
+        btn.querySelector(".option-val").textContent = entry[l].capital;
+      });
+    } else {
+      promptText.textContent = t("geoPromptFlag");
+      optionButtons.forEach((btn, idx) => {
+        const entry = q.optionEntries[idx];
+        btn.dataset.value = entry.flag;
+        btn.querySelector(".option-val").textContent = entry[l].country;
+      });
+    }
   }
 
   function renderQuestion() {
@@ -302,20 +376,16 @@
     state.currentQuestion = generateQuestion();
     state.isLocked = false;
 
-    questionTag.textContent = `Questão ${state.questionNumber}`;
-    flagDisplay.textContent = state.currentQuestion.flag;
-    promptText.textContent = state.currentQuestion.prompt;
     feedbackLine.textContent = "";
     feedbackLine.className = "feedback-line geo-feedback-line";
     questionBox.classList.remove("is-correct", "is-wrong");
 
-    optionButtons.forEach((btn, idx) => {
-      const val = state.currentQuestion.options[idx];
-      btn.dataset.value = val;
-      btn.querySelector(".option-val").textContent = val;
+    optionButtons.forEach((btn) => {
       btn.disabled = false;
       btn.classList.remove("is-correct", "is-wrong");
     });
+
+    renderCurrentQuestionText();
   }
 
   function updateHUD() {
@@ -323,15 +393,15 @@
     hudStreak.textContent = `${state.streak} 🔥`;
 
     if (state.mode === "timed") {
-      hudTimerLabel.textContent = "Tempo";
+      hudTimerLabel.textContent = t("time");
       hudTimer.textContent = `${state.timeLeft}s`;
       hudTimerBox.classList.toggle("is-low", state.timeLeft <= 10);
       timerBarWrap.classList.remove("is-hidden");
-      const pct = Math.max(0, (state.timeLeft / ROUND_DURATION_SECONDS) * 100);
+      const pct = Math.max(0, (state.timeLeft / state.roundDuration) * 100);
       timerBar.style.width = `${pct}%`;
     } else {
-      hudTimerLabel.textContent = "Modo";
-      hudTimer.textContent = "Livre";
+      hudTimerLabel.textContent = t("modeLabel");
+      hudTimer.textContent = t("freeModeName");
       hudTimerBox.classList.remove("is-low");
       timerBarWrap.classList.add("is-hidden");
     }
@@ -350,16 +420,17 @@
 
   function startGame() {
     stopTimers();
+    state.roundDuration = DURATION_BY_DIFFICULTY[state.difficulty] || 60;
     state.score = 0;
     state.correctCount = 0;
     state.wrongCount = 0;
     state.streak = 0;
     state.bestStreak = 0;
     state.questionNumber = 0;
-    state.timeLeft = ROUND_DURATION_SECONDS;
+    state.timeLeft = state.roundDuration;
     state.isPlaying = true;
     state.isLocked = false;
-    state.lastCountryName = null;
+    state.lastFlag = null;
 
     showScreen("play");
     updateHUD();
@@ -376,11 +447,18 @@
     }
   }
 
-  function handleAnswer(selectedValue, clickedBtn) {
+  function handleAnswer(selectedFlag, clickedBtn) {
     if (!state.isPlaying || state.isLocked || !state.currentQuestion) return;
     state.isLocked = true;
 
-    const isCorrect = selectedValue === state.currentQuestion.correctAnswer;
+    const q = state.currentQuestion;
+    const isCorrect = selectedFlag === q.target.flag;
+    const l = lang();
+    const d = q.target[l];
+    const fact =
+      q.kind === "capitals"
+        ? t("geoFactCapital", d.capital, d.country, d.continent)
+        : t("geoFactFlag", d.country, d.capital, d.continent);
 
     if (isCorrect) {
       state.correctCount += 1;
@@ -388,25 +466,28 @@
       if (state.streak > state.bestStreak) {
         state.bestStreak = state.streak;
       }
-      const diffBonus = state.difficulty === "hard" ? 15 : state.difficulty === "medium" ? 12 : 10;
+      const diffBonus = state.difficulty === "hard" ? 18 : state.difficulty === "medium" ? 14 : 10;
       const streakBonus = Math.min(state.streak - 1, 5) * 2;
       state.score += diffBonus + streakBonus;
 
       playTone("correct");
       questionBox.classList.add("is-correct");
-      feedbackLine.textContent = `✅ ${state.currentQuestion.fact}`;
+      feedbackLine.textContent = `✅ ${fact}`;
       feedbackLine.classList.add("is-correct");
       if (clickedBtn) clickedBtn.classList.add("is-correct");
     } else {
       state.wrongCount += 1;
       state.streak = 0;
+      if (state.difficulty === "hard") {
+        state.score = Math.max(0, state.score - 5);
+      }
       playTone("wrong");
       questionBox.classList.add("is-wrong");
-      feedbackLine.textContent = `❌ ${state.currentQuestion.fact}`;
+      feedbackLine.textContent = `❌ ${fact}`;
       feedbackLine.classList.add("is-wrong");
       if (clickedBtn) clickedBtn.classList.add("is-wrong");
       optionButtons.forEach((btn) => {
-        if (btn.dataset.value === state.currentQuestion.correctAnswer) {
+        if (btn.dataset.value === q.target.flag) {
           btn.classList.add("is-correct");
         }
       });
@@ -422,7 +503,7 @@
       if (state.isPlaying) {
         renderQuestion();
       }
-    }, isCorrect ? 950 : 1450);
+    }, isCorrect ? 950 : 1500);
   }
 
   function finishGame(reason) {
@@ -452,16 +533,16 @@
 
     if (state.correctCount === 0) {
       resultEmoji.textContent = "🧭";
-      resultMessage.textContent = "Continue explorando para conhecer novos países!";
+      resultMessage.textContent = t("geoResZero");
     } else if (accuracy >= 85 && state.correctCount >= 6) {
       resultEmoji.textContent = "🌍";
-      resultMessage.textContent = "Excelente! Você conhece o mundo muito bem!";
+      resultMessage.textContent = t("geoResGreat");
     } else if (accuracy >= 60) {
       resultEmoji.textContent = "✈️";
-      resultMessage.textContent = "Boa viagem! Cada rodada ensina um pouco mais.";
+      resultMessage.textContent = t("geoResGood");
     } else {
       resultEmoji.textContent = "🗺️";
-      resultMessage.textContent = "Bom treino! Tente novamente para fixar as capitais.";
+      resultMessage.textContent = t("geoResOk");
     }
 
     showScreen("result");
@@ -477,6 +558,10 @@
       document.querySelectorAll(`[data-geo-group="${group}"]`).forEach((sibling) => {
         sibling.classList.toggle("is-selected", sibling === btn);
       });
+
+      if (group === "difficulty") {
+        updateTimedButtonLabel();
+      }
     });
   });
 
@@ -513,6 +598,17 @@
       handleAnswer(optionButtons[idx].dataset.value, optionButtons[idx]);
     }
   });
+
+  if (window.KlyveI18n) {
+    window.KlyveI18n.onChange(() => {
+      updateSoundUI();
+      updateTimedButtonLabel();
+      if (state.isPlaying) {
+        updateHUD();
+        renderCurrentQuestionText();
+      }
+    });
+  }
 
   loadPreferences();
 })();

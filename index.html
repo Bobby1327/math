@@ -46,8 +46,13 @@
           </div>
           <div>
             <h1 id="home-heading" class="home-title">KlyveGames</h1>
-            <p class="home-subtitle">Escolha um jogo para começar</p>
+            <p class="home-subtitle" data-i18n="homeSubtitle">Escolha um jogo para começar</p>
           </div>
+        </div>
+
+        <div class="lang-switch" role="group" aria-label="Idioma / Language">
+          <button type="button" class="lang-btn is-active" data-lang-btn="pt-BR">🇧🇷 PT-BR</button>
+          <button type="button" class="lang-btn" data-lang-btn="en">🇺🇸 EN</button>
         </div>
       </header>
 
@@ -56,35 +61,35 @@
         <button type="button" class="game-card" id="open-math-btn">
           <div class="game-card-icon">🧮</div>
           <div class="game-card-body">
-            <h2 class="game-card-title">Contas</h2>
-            <p class="game-card-desc">Soma, subtração, multiplicação e divisão contra o tempo.</p>
+            <h2 class="game-card-title" data-i18n="mathCardTitle">Contas</h2>
+            <p class="game-card-desc" data-i18n="mathCardDesc">Soma, subtração, multiplicação e divisão contra o tempo.</p>
           </div>
-          <span class="game-card-play">Jogar →</span>
+          <span class="game-card-play" data-i18n="playCta">Jogar →</span>
         </button>
 
         <!-- Geography game card -->
         <button type="button" class="game-card" id="open-geo-btn">
           <div class="game-card-icon">🌍</div>
           <div class="game-card-body">
-            <h2 class="game-card-title">Geografia</h2>
-            <p class="game-card-desc">Aprenda capitais, bandeiras e continentes do mundo.</p>
+            <h2 class="game-card-title" data-i18n="geoCardTitle">Geografia</h2>
+            <p class="game-card-desc" data-i18n="geoCardDesc">Aprenda capitais, bandeiras e continentes do mundo.</p>
           </div>
-          <span class="game-card-play">Jogar →</span>
+          <span class="game-card-play" data-i18n="playCta">Jogar →</span>
         </button>
 
-        <!-- Placeholder card — coming soon -->
-        <div class="game-card game-card-soon">
-          <div class="game-card-icon">🧩</div>
+        <!-- Chemistry / Elements game card -->
+        <button type="button" class="game-card" id="open-chem-btn">
+          <div class="game-card-icon">⚗️</div>
           <div class="game-card-body">
-            <h2 class="game-card-title">Em breve</h2>
-            <p class="game-card-desc">Mais jogos chegando em breve!</p>
+            <h2 class="game-card-title" data-i18n="chemCardTitle">Elementos</h2>
+            <p class="game-card-desc" data-i18n="chemCardDesc">Descubra os símbolos químicos da tabela periódica.</p>
           </div>
-          <span class="game-card-soon-badge">Em breve</span>
-        </div>
+          <span class="game-card-play" data-i18n="playCta">Jogar →</span>
+        </button>
       </div>
 
       <footer class="credits-footer">
-        <span class="credits-label">Integrantes:</span>
+        <span class="credits-label" data-i18n="creditsLabel">Integrantes:</span>
         <span class="credits-names">Thomas, Matheus, Anthônio e Raphael</span>
       </footer>
     </section>
@@ -96,19 +101,23 @@
 
       <header class="topbar">
         <div class="brand">
-          <button type="button" id="back-home-btn" class="back-btn" aria-label="Voltar para início" title="Início">
+          <button type="button" id="back-home-btn" class="back-btn" aria-label="Voltar para início" title="Início" data-i18n="backHome">
             ← KlyveGames
           </button>
           <div class="brand-badge" aria-hidden="true">🧮</div>
           <div>
-            <h1 class="brand-title">Contas</h1>
-            <p class="brand-subtitle">Jogo de matemática</p>
+            <h1 class="brand-title" data-i18n="mathTitle">Contas</h1>
+            <p class="brand-subtitle" data-i18n="mathSubtitle">Jogo de matemática</p>
           </div>
         </div>
 
         <div class="topbar-actions">
+          <div class="lang-switch lang-switch-compact" role="group" aria-label="Idioma / Language">
+            <button type="button" class="lang-btn is-active" data-lang-btn="pt-BR">PT</button>
+            <button type="button" class="lang-btn" data-lang-btn="en">EN</button>
+          </div>
           <div class="record-pill" title="Seu melhor placar salvo">
-            <span class="record-label">Recorde</span>
+            <span class="record-label" data-i18n="record">Recorde</span>
             <strong id="best-score-badge">0</strong>
           </div>
           <button
@@ -124,81 +133,81 @@
       <!-- Setup screen -->
       <section id="screen-setup" class="card screen" aria-labelledby="setup-heading">
         <div class="card-header">
-          <h2 id="setup-heading">Escolha como quer jogar</h2>
-          <p>Configure o desafio e clique em começar.</p>
+          <h2 id="setup-heading" data-i18n="mathSetupTitle">Escolha como quer jogar</h2>
+          <p data-i18n="mathSetupSub">Configure o desafio e clique em começar.</p>
         </div>
 
         <div class="config-group">
-          <span class="config-label">Operações</span>
+          <span class="config-label" data-i18n="mathOps">Operações</span>
           <div class="pill-grid" role="group" aria-label="Selecionar operação">
             <button type="button" class="choice-pill is-selected" data-group="operation" data-value="all">
-              <span class="pill-icon">✨</span> Misturado
+              <span class="pill-icon">✨</span> <span data-i18n="opAll">Misturado</span>
             </button>
             <button type="button" class="choice-pill" data-group="operation" data-value="add">
-              <span class="pill-icon">+</span> Soma
+              <span class="pill-icon">+</span> <span data-i18n="opAdd">Soma</span>
             </button>
             <button type="button" class="choice-pill" data-group="operation" data-value="sub">
-              <span class="pill-icon">−</span> Subtração
+              <span class="pill-icon">−</span> <span data-i18n="opSub">Subtração</span>
             </button>
             <button type="button" class="choice-pill" data-group="operation" data-value="mul">
-              <span class="pill-icon">×</span> Multiplicação
+              <span class="pill-icon">×</span> <span data-i18n="opMul">Multiplicação</span>
             </button>
             <button type="button" class="choice-pill" data-group="operation" data-value="div">
-              <span class="pill-icon">÷</span> Divisão
+              <span class="pill-icon">÷</span> <span data-i18n="opDiv">Divisão</span>
             </button>
           </div>
         </div>
 
         <div class="config-group">
-          <span class="config-label">Dificuldade</span>
+          <span class="config-label" data-i18n="difficulty">Dificuldade</span>
           <div class="segmented" role="group" aria-label="Selecionar dificuldade">
-            <button type="button" class="seg-btn is-selected" data-group="difficulty" data-value="easy">Fácil</button>
-            <button type="button" class="seg-btn" data-group="difficulty" data-value="medium">Médio</button>
-            <button type="button" class="seg-btn" data-group="difficulty" data-value="hard">Difícil</button>
+            <button type="button" class="seg-btn is-selected" data-group="difficulty" data-value="easy" data-i18n="easy">Fácil</button>
+            <button type="button" class="seg-btn" data-group="difficulty" data-value="medium" data-i18n="medium">Médio</button>
+            <button type="button" class="seg-btn" data-group="difficulty" data-value="hard" data-i18n="hard">Difícil</button>
             <button type="button" class="seg-btn seg-btn-bruno" data-group="difficulty" data-value="bruno">💀 Bruno</button>
           </div>
-          <p id="bruno-note" class="bruno-note is-hidden">
+          <p id="bruno-note" class="bruno-note is-hidden" data-i18n-html="brunoNote">
             💀 <strong>Modo Bruno:</strong> 30s por questão, pontuação extra (+30 pts) e <strong>errou, acabou!</strong>
           </p>
         </div>
 
         <div class="config-row">
           <div class="config-group">
-            <span class="config-label">Modo de jogo</span>
+            <span class="config-label" data-i18n="gameMode">Modo de jogo</span>
             <div class="segmented" role="group" aria-label="Selecionar modo de jogo">
-              <button type="button" class="seg-btn is-selected" data-group="mode" data-value="timed">⏱️ 60s</button>
-              <button type="button" class="seg-btn" data-group="mode" data-value="free">♾️ Livre</button>
+              <button type="button" class="seg-btn is-selected" data-group="mode" data-value="timed" data-i18n="timed60">⏱️ 60s</button>
+              <button type="button" class="seg-btn" data-group="mode" data-value="free" data-i18n="freeMode">♾️ Livre</button>
             </div>
           </div>
 
           <div class="config-group">
-            <span class="config-label">Como responder</span>
+            <span class="config-label" data-i18n="howToAnswer">Como responder</span>
             <div class="segmented" role="group" aria-label="Forma de resposta">
-              <button type="button" class="seg-btn is-selected" data-group="inputMode" data-value="options">🎯 4 Opções</button>
-              <button type="button" class="seg-btn" data-group="inputMode" data-value="type">⌨️ Digitar</button>
+              <button type="button" class="seg-btn is-selected" data-group="inputMode" data-value="options" data-i18n="fourOptions">🎯 4 Opções</button>
+              <button type="button" class="seg-btn" data-group="inputMode" data-value="type" data-i18n="typeAnswer">⌨️ Digitar</button>
             </div>
           </div>
         </div>
 
-        <button id="start-btn" class="primary-btn" type="button">Começar Jogo</button>
+        <button id="start-btn" class="primary-btn" type="button" data-i18n="startGame">Começar Jogo</button>
       </section>
 
       <!-- Play screen -->
       <section id="screen-play" class="card screen" aria-live="polite">
         <div class="hud">
           <div class="hud-stat">
-            <span class="hud-label">Pontos</span>
+            <span class="hud-label" data-i18n="points">Pontos</span>
             <strong id="hud-score" class="hud-value">0</strong>
           </div>
           <div class="hud-stat" id="hud-timer-box">
-            <span id="hud-timer-label" class="hud-label">Tempo</span>
+            <span id="hud-timer-label" class="hud-label" data-i18n="time">Tempo</span>
             <strong id="hud-timer" class="hud-value">60s</strong>
           </div>
           <div class="hud-stat">
-            <span class="hud-label">Sequência</span>
+            <span class="hud-label" data-i18n="streak">Sequência</span>
             <strong id="hud-streak" class="hud-value">0 🔥</strong>
           </div>
-          <button id="quit-btn" class="ghost-btn" type="button" title="Encerrar partida">Encerrar</button>
+          <button id="quit-btn" class="ghost-btn" type="button" data-i18n="quit">Encerrar</button>
         </div>
 
         <div id="timer-bar-wrap" class="timer-bar-wrap" aria-hidden="true">
@@ -219,11 +228,11 @@
         </div>
 
         <form id="type-form" class="type-form is-hidden" autocomplete="off">
-          <input id="answer-input" class="answer-input" type="number" inputmode="numeric" placeholder="Digite a resposta..." aria-label="Digite sua resposta" />
-          <button class="primary-btn submit-answer-btn" type="submit">Responder</button>
+          <input id="answer-input" class="answer-input" type="number" inputmode="numeric" placeholder="Digite a resposta..." data-i18n-placeholder="typePlaceholder" aria-label="Digite sua resposta" />
+          <button class="primary-btn submit-answer-btn" type="submit" data-i18n="submitAnswer">Responder</button>
         </form>
 
-        <p class="controls-hint" id="controls-hint">
+        <p class="controls-hint" id="controls-hint" data-i18n-html="keysHint">
           Dica: você pode usar as teclas <strong>1</strong>, <strong>2</strong>, <strong>3</strong> e <strong>4</strong> no teclado.
         </p>
       </section>
@@ -232,22 +241,22 @@
       <section id="screen-result" class="card screen" aria-labelledby="result-heading">
         <div class="result-hero">
           <div id="result-emoji" class="result-emoji" aria-hidden="true">🏆</div>
-          <h2 id="result-heading">Fim de Jogo!</h2>
+          <h2 id="result-heading" data-i18n="mathResultHeading">Fim de Jogo!</h2>
           <p id="result-message" class="result-message">Mandou muito bem!</p>
-          <span id="new-record-badge" class="new-record-badge is-hidden">Novo Recorde! 🎉</span>
+          <span id="new-record-badge" class="new-record-badge is-hidden" data-i18n="newRecord">Novo Recorde! 🎉</span>
         </div>
 
         <div class="stats-grid">
-          <div class="stat-card"><span class="stat-label">Pontuação</span><strong id="res-score" class="stat-value">0</strong></div>
-          <div class="stat-card"><span class="stat-label">Acertos</span><strong id="res-correct" class="stat-value">0</strong></div>
-          <div class="stat-card"><span class="stat-label">Precisão</span><strong id="res-accuracy" class="stat-value">0%</strong></div>
-          <div class="stat-card"><span class="stat-label">Melhor sequência</span><strong id="res-streak" class="stat-value">0</strong></div>
+          <div class="stat-card"><span class="stat-label" data-i18n="statScore">Pontuação</span><strong id="res-score" class="stat-value">0</strong></div>
+          <div class="stat-card"><span class="stat-label" data-i18n="statCorrect">Acertos</span><strong id="res-correct" class="stat-value">0</strong></div>
+          <div class="stat-card"><span class="stat-label" data-i18n="statAccuracy">Precisão</span><strong id="res-accuracy" class="stat-value">0%</strong></div>
+          <div class="stat-card"><span class="stat-label" data-i18n="statStreak">Melhor sequência</span><strong id="res-streak" class="stat-value">0</strong></div>
         </div>
 
         <div class="result-actions">
-          <button id="play-again-btn" class="primary-btn" type="button">Jogar Novamente</button>
-          <button id="change-settings-btn" class="secondary-btn" type="button">Mudar Opções</button>
-          <button id="back-home-result-btn" class="ghost-btn" type="button">← Início</button>
+          <button id="play-again-btn" class="primary-btn" type="button" data-i18n="playAgain">Jogar Novamente</button>
+          <button id="change-settings-btn" class="secondary-btn" type="button" data-i18n="changeSettings">Mudar Opções</button>
+          <button id="back-home-result-btn" class="ghost-btn" type="button" data-i18n="backHomeShort">← Início</button>
         </div>
       </section>
 
@@ -260,19 +269,23 @@
 
       <header class="topbar">
         <div class="brand">
-          <button type="button" id="geo-back-home-btn" class="back-btn" aria-label="Voltar para início" title="Início">
+          <button type="button" id="geo-back-home-btn" class="back-btn" aria-label="Voltar para início" title="Início" data-i18n="backHome">
             ← KlyveGames
           </button>
           <div class="brand-badge brand-badge-geo" aria-hidden="true">🌍</div>
           <div>
-            <h1 class="brand-title">Geografia</h1>
-            <p class="brand-subtitle">Capitais e bandeiras</p>
+            <h1 class="brand-title" data-i18n="geoTitle">Geografia</h1>
+            <p class="brand-subtitle" data-i18n="geoSubtitle">Capitais e bandeiras</p>
           </div>
         </div>
 
         <div class="topbar-actions">
+          <div class="lang-switch lang-switch-compact" role="group" aria-label="Idioma / Language">
+            <button type="button" class="lang-btn is-active" data-lang-btn="pt-BR">PT</button>
+            <button type="button" class="lang-btn" data-lang-btn="en">EN</button>
+          </div>
           <div class="record-pill" title="Seu melhor placar salvo em Geografia">
-            <span class="record-label">Recorde</span>
+            <span class="record-label" data-i18n="record">Recorde</span>
             <strong id="geo-best-score-badge">0</strong>
           </div>
           <button
@@ -288,61 +301,61 @@
       <!-- Setup screen -->
       <section id="geo-screen-setup" class="card screen" aria-labelledby="geo-setup-heading">
         <div class="card-header">
-          <h2 id="geo-setup-heading">Explore o mundo jogando</h2>
-          <p>Escolha o tema e aprenda capitais, bandeiras e continentes.</p>
+          <h2 id="geo-setup-heading" data-i18n="geoSetupTitle">Explore o mundo jogando</h2>
+          <p data-i18n="geoSetupSub">Escolha o tema e aprenda capitais, bandeiras e continentes.</p>
         </div>
 
         <div class="config-group">
-          <span class="config-label">Tema</span>
+          <span class="config-label" data-i18n="geoTopic">Tema</span>
           <div class="pill-grid" role="group" aria-label="Selecionar tema de geografia">
             <button type="button" class="choice-pill is-selected" data-geo-group="topic" data-value="mixed">
-              <span class="pill-icon">✨</span> Misturado
+              <span class="pill-icon">✨</span> <span data-i18n="geoTopicMixed">Misturado</span>
             </button>
             <button type="button" class="choice-pill" data-geo-group="topic" data-value="capitals">
-              <span class="pill-icon">🏛️</span> Capitais
+              <span class="pill-icon">🏛️</span> <span data-i18n="geoTopicCapitals">Capitais</span>
             </button>
             <button type="button" class="choice-pill" data-geo-group="topic" data-value="flags">
-              <span class="pill-icon">🏳️</span> Bandeiras
+              <span class="pill-icon">🏳️</span> <span data-i18n="geoTopicFlags">Bandeiras</span>
             </button>
           </div>
         </div>
 
         <div class="config-group">
-          <span class="config-label">Dificuldade</span>
+          <span class="config-label" data-i18n="difficulty">Dificuldade</span>
           <div class="segmented" role="group" aria-label="Selecionar dificuldade de geografia">
-            <button type="button" class="seg-btn is-selected" data-geo-group="difficulty" data-value="easy">Fácil</button>
-            <button type="button" class="seg-btn" data-geo-group="difficulty" data-value="medium">Médio</button>
-            <button type="button" class="seg-btn" data-geo-group="difficulty" data-value="hard">Difícil</button>
+            <button type="button" class="seg-btn is-selected" data-geo-group="difficulty" data-value="easy" data-i18n="easy">Fácil</button>
+            <button type="button" class="seg-btn" data-geo-group="difficulty" data-value="medium" data-i18n="medium">Médio</button>
+            <button type="button" class="seg-btn" data-geo-group="difficulty" data-value="hard" data-i18n="hard">Difícil</button>
           </div>
         </div>
 
         <div class="config-group">
-          <span class="config-label">Modo de jogo</span>
+          <span class="config-label" data-i18n="gameMode">Modo de jogo</span>
           <div class="segmented" role="group" aria-label="Selecionar modo de jogo">
-            <button type="button" class="seg-btn is-selected" data-geo-group="mode" data-value="timed">⏱️ 60s</button>
-            <button type="button" class="seg-btn" data-geo-group="mode" data-value="free">♾️ Livre</button>
+            <button type="button" id="geo-timed-btn" class="seg-btn is-selected" data-geo-group="mode" data-value="timed" data-i18n="geoTimed60">⏱️ 60s</button>
+            <button type="button" class="seg-btn" data-geo-group="mode" data-value="free" data-i18n="freeMode">♾️ Livre</button>
           </div>
         </div>
 
-        <button id="geo-start-btn" class="primary-btn" type="button">Começar Viagem</button>
+        <button id="geo-start-btn" class="primary-btn" type="button" data-i18n="geoStart">Começar Viagem</button>
       </section>
 
       <!-- Play screen -->
       <section id="geo-screen-play" class="card screen" aria-live="polite">
         <div class="hud">
           <div class="hud-stat">
-            <span class="hud-label">Pontos</span>
+            <span class="hud-label" data-i18n="points">Pontos</span>
             <strong id="geo-hud-score" class="hud-value">0</strong>
           </div>
           <div class="hud-stat" id="geo-hud-timer-box">
-            <span id="geo-hud-timer-label" class="hud-label">Tempo</span>
+            <span id="geo-hud-timer-label" class="hud-label" data-i18n="time">Tempo</span>
             <strong id="geo-hud-timer" class="hud-value">60s</strong>
           </div>
           <div class="hud-stat">
-            <span class="hud-label">Sequência</span>
+            <span class="hud-label" data-i18n="streak">Sequência</span>
             <strong id="geo-hud-streak" class="hud-value">0 🔥</strong>
           </div>
-          <button id="geo-quit-btn" class="ghost-btn" type="button" title="Encerrar partida">Encerrar</button>
+          <button id="geo-quit-btn" class="ghost-btn" type="button" data-i18n="quit">Encerrar</button>
         </div>
 
         <div id="geo-timer-bar-wrap" class="timer-bar-wrap" aria-hidden="true">
@@ -363,7 +376,7 @@
           <button type="button" class="option-btn geo-option-btn" data-index="3"><span class="key-hint">4</span><span class="option-val">Salvador</span></button>
         </div>
 
-        <p class="controls-hint">
+        <p class="controls-hint" data-i18n-html="keysHint">
           Dica: você pode usar as teclas <strong>1</strong>, <strong>2</strong>, <strong>3</strong> e <strong>4</strong> no teclado.
         </p>
       </section>
@@ -372,30 +385,163 @@
       <section id="geo-screen-result" class="card screen" aria-labelledby="geo-result-heading">
         <div class="result-hero">
           <div id="geo-result-emoji" class="result-emoji" aria-hidden="true">🌍</div>
-          <h2 id="geo-result-heading">Fim da Viagem!</h2>
+          <h2 id="geo-result-heading" data-i18n="geoResultHeading">Fim da Viagem!</h2>
           <p id="geo-result-message" class="result-message">Mandou muito bem!</p>
-          <span id="geo-new-record-badge" class="new-record-badge is-hidden">Novo Recorde! 🎉</span>
+          <span id="geo-new-record-badge" class="new-record-badge is-hidden" data-i18n="newRecord">Novo Recorde! 🎉</span>
         </div>
 
         <div class="stats-grid">
-          <div class="stat-card"><span class="stat-label">Pontuação</span><strong id="geo-res-score" class="stat-value">0</strong></div>
-          <div class="stat-card"><span class="stat-label">Acertos</span><strong id="geo-res-correct" class="stat-value">0</strong></div>
-          <div class="stat-card"><span class="stat-label">Precisão</span><strong id="geo-res-accuracy" class="stat-value">0%</strong></div>
-          <div class="stat-card"><span class="stat-label">Melhor sequência</span><strong id="geo-res-streak" class="stat-value">0</strong></div>
+          <div class="stat-card"><span class="stat-label" data-i18n="statScore">Pontuação</span><strong id="geo-res-score" class="stat-value">0</strong></div>
+          <div class="stat-card"><span class="stat-label" data-i18n="statCorrect">Acertos</span><strong id="geo-res-correct" class="stat-value">0</strong></div>
+          <div class="stat-card"><span class="stat-label" data-i18n="statAccuracy">Precisão</span><strong id="geo-res-accuracy" class="stat-value">0%</strong></div>
+          <div class="stat-card"><span class="stat-label" data-i18n="statStreak">Melhor sequência</span><strong id="geo-res-streak" class="stat-value">0</strong></div>
         </div>
 
         <div class="result-actions">
-          <button id="geo-play-again-btn" class="primary-btn" type="button">Jogar Novamente</button>
-          <button id="geo-change-settings-btn" class="secondary-btn" type="button">Mudar Opções</button>
-          <button id="geo-back-home-result-btn" class="ghost-btn" type="button">← Início</button>
+          <button id="geo-play-again-btn" class="primary-btn" type="button" data-i18n="playAgain">Jogar Novamente</button>
+          <button id="geo-change-settings-btn" class="secondary-btn" type="button" data-i18n="changeSettings">Mudar Opções</button>
+          <button id="geo-back-home-result-btn" class="ghost-btn" type="button" data-i18n="backHomeShort">← Início</button>
         </div>
       </section>
 
     </div><!-- /geo-game-shell -->
 
+    <!-- ══════════════════════════════════════
+         ELEMENTS GAME — Periodic Table Quiz
+    ══════════════════════════════════════ -->
+    <div id="chem-game-shell" class="is-hidden">
+
+      <header class="topbar">
+        <div class="brand">
+          <button type="button" id="chem-back-home-btn" class="back-btn" aria-label="Voltar para início" data-i18n="backHome">
+            ← KlyveGames
+          </button>
+          <div class="brand-badge brand-badge-chem" aria-hidden="true">⚗️</div>
+          <div>
+            <h1 class="brand-title" data-i18n="chemTitle">Elementos</h1>
+            <p class="brand-subtitle" data-i18n="chemSubtitle">Tabela periódica</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="lang-switch lang-switch-compact" role="group" aria-label="Idioma / Language">
+            <button type="button" class="lang-btn is-active" data-lang-btn="pt-BR">PT</button>
+            <button type="button" class="lang-btn" data-lang-btn="en">EN</button>
+          </div>
+          <div class="record-pill">
+            <span class="record-label" data-i18n="record">Recorde</span>
+            <strong id="chem-best-score-badge">0</strong>
+          </div>
+          <button
+            id="chem-sound-toggle"
+            class="icon-btn"
+            type="button"
+            aria-label="Ativar ou desativar sons"
+            title="Som ligado"
+          >🔊</button>
+        </div>
+      </header>
+
+      <!-- Setup screen -->
+      <section id="chem-screen-setup" class="card screen" aria-labelledby="chem-setup-heading">
+        <div class="card-header">
+          <h2 id="chem-setup-heading" data-i18n="chemSetupTitle">Aprenda os elementos químicos</h2>
+          <p data-i18n="chemSetupSub">Identifique o elemento pelo símbolo e descubra curiosidades.</p>
+        </div>
+
+        <div class="config-group">
+          <span class="config-label" data-i18n="difficulty">Dificuldade</span>
+          <div class="segmented" role="group" aria-label="Selecionar dificuldade">
+            <button type="button" class="seg-btn is-selected" data-chem-group="difficulty" data-value="easy" data-i18n="easy">Fácil</button>
+            <button type="button" class="seg-btn" data-chem-group="difficulty" data-value="hard" data-i18n="hard">Difícil</button>
+          </div>
+        </div>
+
+        <div class="config-group">
+          <span class="config-label" data-i18n="gameMode">Modo de jogo</span>
+          <div class="segmented" role="group" aria-label="Selecionar modo de jogo">
+            <button type="button" class="seg-btn is-selected" data-chem-group="mode" data-value="timed" data-i18n="timed60">⏱️ 60s</button>
+            <button type="button" class="seg-btn" data-chem-group="mode" data-value="free" data-i18n="freeMode">♾️ Livre</button>
+          </div>
+        </div>
+
+        <button id="chem-start-btn" class="primary-btn" type="button" data-i18n="chemStart">Começar Experimento</button>
+      </section>
+
+      <!-- Play screen -->
+      <section id="chem-screen-play" class="card screen" aria-live="polite">
+        <div class="hud">
+          <div class="hud-stat">
+            <span class="hud-label" data-i18n="points">Pontos</span>
+            <strong id="chem-hud-score" class="hud-value">0</strong>
+          </div>
+          <div class="hud-stat" id="chem-hud-timer-box">
+            <span id="chem-hud-timer-label" class="hud-label" data-i18n="time">Tempo</span>
+            <strong id="chem-hud-timer" class="hud-value">60s</strong>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-label" data-i18n="streak">Sequência</span>
+            <strong id="chem-hud-streak" class="hud-value">0 🔥</strong>
+          </div>
+          <button id="chem-quit-btn" class="ghost-btn" type="button" data-i18n="quit">Encerrar</button>
+        </div>
+
+        <div id="chem-timer-bar-wrap" class="timer-bar-wrap" aria-hidden="true">
+          <div id="chem-timer-bar" class="timer-bar"></div>
+        </div>
+
+        <div id="chem-question-box" class="question-box geo-question-box">
+          <span class="question-tag" id="chem-question-tag">Questão 1</span>
+          <div class="chem-tile" aria-hidden="true">
+            <span class="chem-atomic" id="chem-atomic-num">8</span>
+            <span class="chem-symbol" id="chem-symbol-display">O</span>
+          </div>
+          <div class="geo-prompt" id="chem-prompt-text">Qual elemento tem o símbolo "O"?</div>
+          <div class="feedback-line geo-feedback-line" id="chem-feedback-line" aria-live="assertive"></div>
+        </div>
+
+        <div id="chem-options-grid" class="options-grid">
+          <button type="button" class="option-btn geo-option-btn" data-index="0"><span class="key-hint">1</span><span class="option-val">Oxigênio</span></button>
+          <button type="button" class="option-btn geo-option-btn" data-index="1"><span class="key-hint">2</span><span class="option-val">Ouro</span></button>
+          <button type="button" class="option-btn geo-option-btn" data-index="2"><span class="key-hint">3</span><span class="option-val">Ósmio</span></button>
+          <button type="button" class="option-btn geo-option-btn" data-index="3"><span class="key-hint">4</span><span class="option-val">Carbono</span></button>
+        </div>
+
+        <p class="controls-hint" data-i18n-html="keysHint">
+          Dica: você pode usar as teclas <strong>1</strong>, <strong>2</strong>, <strong>3</strong> e <strong>4</strong> no teclado.
+        </p>
+      </section>
+
+      <!-- Result screen -->
+      <section id="chem-screen-result" class="card screen" aria-labelledby="chem-result-heading">
+        <div class="result-hero">
+          <div id="chem-result-emoji" class="result-emoji" aria-hidden="true">⚗️</div>
+          <h2 id="chem-result-heading" data-i18n="chemResultHeading">Fim do Experimento!</h2>
+          <p id="chem-result-message" class="result-message">Mandou muito bem!</p>
+          <span id="chem-new-record-badge" class="new-record-badge is-hidden" data-i18n="newRecord">Novo Recorde! 🎉</span>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card"><span class="stat-label" data-i18n="statScore">Pontuação</span><strong id="chem-res-score" class="stat-value">0</strong></div>
+          <div class="stat-card"><span class="stat-label" data-i18n="statCorrect">Acertos</span><strong id="chem-res-correct" class="stat-value">0</strong></div>
+          <div class="stat-card"><span class="stat-label" data-i18n="statAccuracy">Precisão</span><strong id="chem-res-accuracy" class="stat-value">0%</strong></div>
+          <div class="stat-card"><span class="stat-label" data-i18n="statStreak">Melhor sequência</span><strong id="chem-res-streak" class="stat-value">0</strong></div>
+        </div>
+
+        <div class="result-actions">
+          <button id="chem-play-again-btn" class="primary-btn" type="button" data-i18n="playAgain">Jogar Novamente</button>
+          <button id="chem-change-settings-btn" class="secondary-btn" type="button" data-i18n="changeSettings">Mudar Opções</button>
+          <button id="chem-back-home-result-btn" class="ghost-btn" type="button" data-i18n="backHomeShort">← Início</button>
+        </div>
+      </section>
+
+    </div><!-- /chem-game-shell -->
+
   </main>
 
+  <script src="i18n.js"></script>
   <script src="script.js"></script>
   <script src="geo.js"></script>
+  <script src="chem.js"></script>
 </body>
 </html>
