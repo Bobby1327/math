@@ -118,6 +118,12 @@ body {
   flex-shrink: 0;
 }
 
+.logo-svg {
+  width: 40px;
+  height: 40px;
+  display: block;
+}
+
 .home-title {
   font-family: "Fredoka", sans-serif;
   font-size: 2.4rem;
@@ -948,6 +954,50 @@ body {
 .credits-names {
   font-weight: 700;
   color: var(--ink);
+}
+
+/* ══════════════════════════════════════════
+   GEOGRAPHY GAME
+══════════════════════════════════════════ */
+.brand-badge-geo {
+  background: linear-gradient(135deg, #22d3ee, #34d399) !important;
+}
+
+.geo-question-box {
+  padding: 22px 18px;
+}
+
+.geo-flag {
+  font-size: 4.2rem;
+  line-height: 1.1;
+  margin: 4px 0 8px;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
+}
+
+.geo-prompt {
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+
+.geo-feedback-line {
+  min-height: 1.4em;
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+.geo-option-btn {
+  font-size: 1.05rem;
+  min-height: 62px;
+  padding: 12px 14px 12px 34px;
+}
+
+.geo-option-btn .option-val {
+  display: block;
+  line-height: 1.2;
 }
 
 /* ══════════════════════════════════════════

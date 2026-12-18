@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KlyveGames</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23818cf8'/%3E%3Cstop offset='50%25' stop-color='%23c084fc'/%3E%3Cstop offset='100%25' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='14' fill='url(%23g)'/%3E%3Crect x='7' y='15' width='34' height='22' rx='10' stroke='white' stroke-width='3' fill='rgba(255,255,255,0.12)'/%3E%3Cpath d='M16 22V30M12 26H20' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='31' cy='23.5' r='2.2' fill='%2322d3ee'/%3E%3Ccircle cx='35' cy='27.5' r='2.2' fill='%23fbbf24'/%3E%3Cpath d='M24 6L25.5 9.8L29.5 10.6L25.5 11.4L24 15.2L22.5 11.4L18.5 10.6L22.5 9.8L24 6Z' fill='%23fde047'/%3E%3C/svg%3E"
+  />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -30,7 +35,15 @@
 
       <header class="home-header">
         <div class="home-logo">
-          <div class="home-logo-badge" aria-hidden="true">KG</div>
+          <div class="home-logo-badge" aria-hidden="true">
+            <svg class="logo-svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="6" y="13" width="36" height="24" rx="11" stroke="white" stroke-width="3.2" fill="rgba(255,255,255,0.12)"/>
+              <path d="M16 21V29M12 25H20" stroke="white" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="31.5" cy="22.5" r="2.2" fill="#22d3ee"/>
+              <circle cx="35.5" cy="26.5" r="2.2" fill="#fbbf24"/>
+              <path d="M24 6L25.6 10.2L30 11L25.6 11.8L24 16L22.4 11.8L18 11L22.4 10.2L24 6Z" fill="#fde047"/>
+            </svg>
+          </div>
           <div>
             <h1 id="home-heading" class="home-title">KlyveGames</h1>
             <p class="home-subtitle">Escolha um jogo para começar</p>
@@ -49,16 +62,17 @@
           <span class="game-card-play">Jogar →</span>
         </button>
 
-        <!-- Placeholder cards — coming soon -->
-        <div class="game-card game-card-soon">
-          <div class="game-card-icon">🎲</div>
+        <!-- Geography game card -->
+        <button type="button" class="game-card" id="open-geo-btn">
+          <div class="game-card-icon">🌍</div>
           <div class="game-card-body">
-            <h2 class="game-card-title">Em breve</h2>
-            <p class="game-card-desc">Mais jogos chegando em breve!</p>
+            <h2 class="game-card-title">Geografia</h2>
+            <p class="game-card-desc">Aprenda capitais, bandeiras e continentes do mundo.</p>
           </div>
-          <span class="game-card-soon-badge">Em breve</span>
-        </div>
+          <span class="game-card-play">Jogar →</span>
+        </button>
 
+        <!-- Placeholder card — coming soon -->
         <div class="game-card game-card-soon">
           <div class="game-card-icon">🧩</div>
           <div class="game-card-body">
@@ -239,8 +253,149 @@
 
     </div><!-- /math-game-shell -->
 
+    <!-- ══════════════════════════════════════
+         GEOGRAPHY GAME — all sub-screens
+    ══════════════════════════════════════ -->
+    <div id="geo-game-shell" class="is-hidden">
+
+      <header class="topbar">
+        <div class="brand">
+          <button type="button" id="geo-back-home-btn" class="back-btn" aria-label="Voltar para início" title="Início">
+            ← KlyveGames
+          </button>
+          <div class="brand-badge brand-badge-geo" aria-hidden="true">🌍</div>
+          <div>
+            <h1 class="brand-title">Geografia</h1>
+            <p class="brand-subtitle">Capitais e bandeiras</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="record-pill" title="Seu melhor placar salvo em Geografia">
+            <span class="record-label">Recorde</span>
+            <strong id="geo-best-score-badge">0</strong>
+          </div>
+          <button
+            id="geo-sound-toggle"
+            class="icon-btn"
+            type="button"
+            aria-label="Ativar ou desativar sons"
+            title="Som ligado"
+          >🔊</button>
+        </div>
+      </header>
+
+      <!-- Setup screen -->
+      <section id="geo-screen-setup" class="card screen" aria-labelledby="geo-setup-heading">
+        <div class="card-header">
+          <h2 id="geo-setup-heading">Explore o mundo jogando</h2>
+          <p>Escolha o tema e aprenda capitais, bandeiras e continentes.</p>
+        </div>
+
+        <div class="config-group">
+          <span class="config-label">Tema</span>
+          <div class="pill-grid" role="group" aria-label="Selecionar tema de geografia">
+            <button type="button" class="choice-pill is-selected" data-geo-group="topic" data-value="mixed">
+              <span class="pill-icon">✨</span> Misturado
+            </button>
+            <button type="button" class="choice-pill" data-geo-group="topic" data-value="capitals">
+              <span class="pill-icon">🏛️</span> Capitais
+            </button>
+            <button type="button" class="choice-pill" data-geo-group="topic" data-value="flags">
+              <span class="pill-icon">🏳️</span> Bandeiras
+            </button>
+          </div>
+        </div>
+
+        <div class="config-group">
+          <span class="config-label">Dificuldade</span>
+          <div class="segmented" role="group" aria-label="Selecionar dificuldade de geografia">
+            <button type="button" class="seg-btn is-selected" data-geo-group="difficulty" data-value="easy">Fácil</button>
+            <button type="button" class="seg-btn" data-geo-group="difficulty" data-value="medium">Médio</button>
+            <button type="button" class="seg-btn" data-geo-group="difficulty" data-value="hard">Difícil</button>
+          </div>
+        </div>
+
+        <div class="config-group">
+          <span class="config-label">Modo de jogo</span>
+          <div class="segmented" role="group" aria-label="Selecionar modo de jogo">
+            <button type="button" class="seg-btn is-selected" data-geo-group="mode" data-value="timed">⏱️ 60s</button>
+            <button type="button" class="seg-btn" data-geo-group="mode" data-value="free">♾️ Livre</button>
+          </div>
+        </div>
+
+        <button id="geo-start-btn" class="primary-btn" type="button">Começar Viagem</button>
+      </section>
+
+      <!-- Play screen -->
+      <section id="geo-screen-play" class="card screen" aria-live="polite">
+        <div class="hud">
+          <div class="hud-stat">
+            <span class="hud-label">Pontos</span>
+            <strong id="geo-hud-score" class="hud-value">0</strong>
+          </div>
+          <div class="hud-stat" id="geo-hud-timer-box">
+            <span id="geo-hud-timer-label" class="hud-label">Tempo</span>
+            <strong id="geo-hud-timer" class="hud-value">60s</strong>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-label">Sequência</span>
+            <strong id="geo-hud-streak" class="hud-value">0 🔥</strong>
+          </div>
+          <button id="geo-quit-btn" class="ghost-btn" type="button" title="Encerrar partida">Encerrar</button>
+        </div>
+
+        <div id="geo-timer-bar-wrap" class="timer-bar-wrap" aria-hidden="true">
+          <div id="geo-timer-bar" class="timer-bar"></div>
+        </div>
+
+        <div id="geo-question-box" class="question-box geo-question-box">
+          <span class="question-tag" id="geo-question-tag">Questão 1</span>
+          <div class="geo-flag" id="geo-flag-display" aria-hidden="true">🇧🇷</div>
+          <div class="geo-prompt" id="geo-prompt-text">Qual é a capital de Brasil?</div>
+          <div class="feedback-line geo-feedback-line" id="geo-feedback-line" aria-live="assertive"></div>
+        </div>
+
+        <div id="geo-options-grid" class="options-grid">
+          <button type="button" class="option-btn geo-option-btn" data-index="0"><span class="key-hint">1</span><span class="option-val">Brasília</span></button>
+          <button type="button" class="option-btn geo-option-btn" data-index="1"><span class="key-hint">2</span><span class="option-val">Rio de Janeiro</span></button>
+          <button type="button" class="option-btn geo-option-btn" data-index="2"><span class="key-hint">3</span><span class="option-val">São Paulo</span></button>
+          <button type="button" class="option-btn geo-option-btn" data-index="3"><span class="key-hint">4</span><span class="option-val">Salvador</span></button>
+        </div>
+
+        <p class="controls-hint">
+          Dica: você pode usar as teclas <strong>1</strong>, <strong>2</strong>, <strong>3</strong> e <strong>4</strong> no teclado.
+        </p>
+      </section>
+
+      <!-- Result screen -->
+      <section id="geo-screen-result" class="card screen" aria-labelledby="geo-result-heading">
+        <div class="result-hero">
+          <div id="geo-result-emoji" class="result-emoji" aria-hidden="true">🌍</div>
+          <h2 id="geo-result-heading">Fim da Viagem!</h2>
+          <p id="geo-result-message" class="result-message">Mandou muito bem!</p>
+          <span id="geo-new-record-badge" class="new-record-badge is-hidden">Novo Recorde! 🎉</span>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card"><span class="stat-label">Pontuação</span><strong id="geo-res-score" class="stat-value">0</strong></div>
+          <div class="stat-card"><span class="stat-label">Acertos</span><strong id="geo-res-correct" class="stat-value">0</strong></div>
+          <div class="stat-card"><span class="stat-label">Precisão</span><strong id="geo-res-accuracy" class="stat-value">0%</strong></div>
+          <div class="stat-card"><span class="stat-label">Melhor sequência</span><strong id="geo-res-streak" class="stat-value">0</strong></div>
+        </div>
+
+        <div class="result-actions">
+          <button id="geo-play-again-btn" class="primary-btn" type="button">Jogar Novamente</button>
+          <button id="geo-change-settings-btn" class="secondary-btn" type="button">Mudar Opções</button>
+          <button id="geo-back-home-result-btn" class="ghost-btn" type="button">← Início</button>
+        </div>
+      </section>
+
+    </div><!-- /geo-game-shell -->
+
   </main>
 
   <script src="script.js"></script>
+  <script src="geo.js"></script>
 </body>
 </html>
