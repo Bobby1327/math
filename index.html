@@ -317,6 +317,9 @@
             <button type="button" class="choice-pill" data-geo-group="topic" data-value="flags">
               <span class="pill-icon">🏳️</span> <span data-i18n="geoTopicFlags">Bandeiras</span>
             </button>
+            <button type="button" class="choice-pill" data-geo-group="topic" data-value="continents">
+              <span class="pill-icon">🗺️</span> <span data-i18n="geoTopicContinents">Continentes</span>
+            </button>
           </div>
         </div>
 
@@ -446,7 +449,25 @@
       <section id="chem-screen-setup" class="card screen" aria-labelledby="chem-setup-heading">
         <div class="card-header">
           <h2 id="chem-setup-heading" data-i18n="chemSetupTitle">Aprenda os elementos químicos</h2>
-          <p data-i18n="chemSetupSub">Identifique o elemento pelo símbolo e descubra curiosidades.</p>
+          <p data-i18n="chemSetupSub">Identifique símbolos, nomes e números atômicos.</p>
+        </div>
+
+        <div class="config-group">
+          <span class="config-label" data-i18n="chemTopic">Tipo de pergunta</span>
+          <div class="pill-grid" role="group" aria-label="Selecionar tipo de pergunta">
+            <button type="button" class="choice-pill is-selected" data-chem-group="topic" data-value="mixed">
+              <span class="pill-icon">✨</span> <span data-i18n="chemTopicMixed">Misturado</span>
+            </button>
+            <button type="button" class="choice-pill" data-chem-group="topic" data-value="toName">
+              <span class="pill-icon">🔤</span> <span data-i18n="chemTopicToName">Símbolo → Nome</span>
+            </button>
+            <button type="button" class="choice-pill" data-chem-group="topic" data-value="toSymbol">
+              <span class="pill-icon">🧪</span> <span data-i18n="chemTopicToSymbol">Nome → Símbolo</span>
+            </button>
+            <button type="button" class="choice-pill" data-chem-group="topic" data-value="atomic">
+              <span class="pill-icon">⚛️</span> <span data-i18n="chemTopicAtomic">Nº Atômico</span>
+            </button>
+          </div>
         </div>
 
         <div class="config-group">

@@ -36,6 +36,10 @@
     { flag: "🇪🇬", tier: "easy", "pt-BR": { country: "Egito", capital: "Cairo", continent: "África" }, en: { country: "Egypt", capital: "Cairo", continent: "Africa" } },
     { flag: "🇦🇺", tier: "easy", "pt-BR": { country: "Austrália", capital: "Camberra", continent: "Oceania" }, en: { country: "Australia", capital: "Canberra", continent: "Oceania" } },
     { flag: "🇷🇺", tier: "easy", "pt-BR": { country: "Rússia", capital: "Moscou", continent: "Europa" }, en: { country: "Russia", capital: "Moscow", continent: "Europe" } },
+    { flag: "🇨🇺", tier: "easy", "pt-BR": { country: "Cuba", capital: "Havana", continent: "América do Norte" }, en: { country: "Cuba", capital: "Havana", continent: "North America" } },
+    { flag: "🇻🇪", tier: "easy", "pt-BR": { country: "Venezuela", capital: "Caracas", continent: "América do Sul" }, en: { country: "Venezuela", capital: "Caracas", continent: "South America" } },
+    { flag: "🇯🇲", tier: "easy", "pt-BR": { country: "Jamaica", capital: "Kingston", continent: "América do Norte" }, en: { country: "Jamaica", capital: "Kingston", continent: "North America" } },
+    { flag: "🇸🇦", tier: "easy", "pt-BR": { country: "Arábia Saudita", capital: "Riade", continent: "Ásia" }, en: { country: "Saudi Arabia", capital: "Riyadh", continent: "Asia" } },
 
     // Medium
     { flag: "🇨🇱", tier: "medium", "pt-BR": { country: "Chile", capital: "Santiago", continent: "América do Sul" }, en: { country: "Chile", capital: "Santiago", continent: "South America" } },
@@ -58,6 +62,21 @@
     { flag: "🇿🇦", tier: "medium", "pt-BR": { country: "África do Sul", capital: "Pretória", continent: "África" }, en: { country: "South Africa", capital: "Pretoria", continent: "Africa" } },
     { flag: "🇲🇦", tier: "medium", "pt-BR": { country: "Marrocos", capital: "Rabat", continent: "África" }, en: { country: "Morocco", capital: "Rabat", continent: "Africa" } },
     { flag: "🇳🇿", tier: "medium", "pt-BR": { country: "Nova Zelândia", capital: "Wellington", continent: "Oceania" }, en: { country: "New Zealand", capital: "Wellington", continent: "Oceania" } },
+    { flag: "🇨🇷", tier: "medium", "pt-BR": { country: "Costa Rica", capital: "San José", continent: "América do Norte" }, en: { country: "Costa Rica", capital: "San José", continent: "North America" } },
+    { flag: "🇵🇦", tier: "medium", "pt-BR": { country: "Panamá", capital: "Cidade do Panamá", continent: "América do Norte" }, en: { country: "Panama", capital: "Panama City", continent: "North America" } },
+    { flag: "🇩🇴", tier: "medium", "pt-BR": { country: "República Dominicana", capital: "Santo Domingo", continent: "América do Norte" }, en: { country: "Dominican Republic", capital: "Santo Domingo", continent: "North America" } },
+    { flag: "🇺🇦", tier: "medium", "pt-BR": { country: "Ucrânia", capital: "Kiev", continent: "Europa" }, en: { country: "Ukraine", capital: "Kyiv", continent: "Europe" } },
+    { flag: "🇷🇴", tier: "medium", "pt-BR": { country: "Romênia", capital: "Bucareste", continent: "Europa" }, en: { country: "Romania", capital: "Bucharest", continent: "Europe" } },
+    { flag: "🇧🇬", tier: "medium", "pt-BR": { country: "Bulgária", capital: "Sófia", continent: "Europa" }, en: { country: "Bulgaria", capital: "Sofia", continent: "Europe" } },
+    { flag: "🇷🇸", tier: "medium", "pt-BR": { country: "Sérvia", capital: "Belgrado", continent: "Europa" }, en: { country: "Serbia", capital: "Belgrade", continent: "Europe" } },
+    { flag: "🇲🇾", tier: "medium", "pt-BR": { country: "Malásia", capital: "Kuala Lumpur", continent: "Ásia" }, en: { country: "Malaysia", capital: "Kuala Lumpur", continent: "Asia" } },
+    { flag: "🇸🇬", tier: "medium", "pt-BR": { country: "Singapura", capital: "Singapura", continent: "Ásia" }, en: { country: "Singapore", capital: "Singapore", continent: "Asia" } },
+    { flag: "🇦🇪", tier: "medium", "pt-BR": { country: "Emirados Árabes Unidos", capital: "Abu Dhabi", continent: "Ásia" }, en: { country: "United Arab Emirates", capital: "Abu Dhabi", continent: "Asia" } },
+    { flag: "🇶🇦", tier: "medium", "pt-BR": { country: "Catar", capital: "Doha", continent: "Ásia" }, en: { country: "Qatar", capital: "Doha", continent: "Asia" } },
+    { flag: "🇩🇿", tier: "medium", "pt-BR": { country: "Argélia", capital: "Argel", continent: "África" }, en: { country: "Algeria", capital: "Algiers", continent: "Africa" } },
+    { flag: "🇹🇳", tier: "medium", "pt-BR": { country: "Tunísia", capital: "Túnis", continent: "África" }, en: { country: "Tunisia", capital: "Tunis", continent: "Africa" } },
+    { flag: "🇦🇴", tier: "medium", "pt-BR": { country: "Angola", capital: "Luanda", continent: "África" }, en: { country: "Angola", capital: "Luanda", continent: "Africa" } },
+    { flag: "🇲🇿", tier: "medium", "pt-BR": { country: "Moçambique", capital: "Maputo", continent: "África" }, en: { country: "Mozambique", capital: "Maputo", continent: "Africa" } },
 
     // Hard: trickier capitals, similar flags, and less obvious countries
     { flag: "🇮🇸", tier: "hard", "pt-BR": { country: "Islândia", capital: "Reykjavík", continent: "Europa" }, en: { country: "Iceland", capital: "Reykjavík", continent: "Europe" } },
@@ -91,6 +110,42 @@
     { flag: "🇪🇨", tier: "hard", "pt-BR": { country: "Equador", capital: "Quito", continent: "América do Sul" }, en: { country: "Ecuador", capital: "Quito", continent: "South America" } },
     { flag: "🇧🇴", tier: "hard", "pt-BR": { country: "Bolívia", capital: "Sucre", continent: "América do Sul" }, en: { country: "Bolivia", capital: "Sucre", continent: "South America" } },
     { flag: "🇸🇷", tier: "hard", "pt-BR": { country: "Suriname", capital: "Paramaribo", continent: "América do Sul" }, en: { country: "Suriname", capital: "Paramaribo", continent: "South America" } },
+    { flag: "🇬🇾", tier: "hard", "pt-BR": { country: "Guiana", capital: "Georgetown", continent: "América do Sul" }, en: { country: "Guyana", capital: "Georgetown", continent: "South America" } },
+    { flag: "🇧🇾", tier: "hard", "pt-BR": { country: "Bielorrússia", capital: "Minsk", continent: "Europa" }, en: { country: "Belarus", capital: "Minsk", continent: "Europe" } },
+    { flag: "🇲🇩", tier: "hard", "pt-BR": { country: "Moldávia", capital: "Chisinau", continent: "Europa" }, en: { country: "Moldova", capital: "Chișinău", continent: "Europe" } },
+    { flag: "🇦🇱", tier: "hard", "pt-BR": { country: "Albânia", capital: "Tirana", continent: "Europa" }, en: { country: "Albania", capital: "Tirana", continent: "Europe" } },
+    { flag: "🇲🇰", tier: "hard", "pt-BR": { country: "Macedônia do Norte", capital: "Escópia", continent: "Europa" }, en: { country: "North Macedonia", capital: "Skopje", continent: "Europe" } },
+    { flag: "🇲🇪", tier: "hard", "pt-BR": { country: "Montenegro", capital: "Podgorica", continent: "Europa" }, en: { country: "Montenegro", capital: "Podgorica", continent: "Europe" } },
+    { flag: "🇧🇦", tier: "hard", "pt-BR": { country: "Bósnia e Herzegovina", capital: "Sarajevo", continent: "Europa" }, en: { country: "Bosnia and Herzegovina", capital: "Sarajevo", continent: "Europe" } },
+    { flag: "🇱🇺", tier: "hard", "pt-BR": { country: "Luxemburgo", capital: "Luxemburgo", continent: "Europa" }, en: { country: "Luxembourg", capital: "Luxembourg", continent: "Europe" } },
+    { flag: "🇲🇹", tier: "hard", "pt-BR": { country: "Malta", capital: "Valeta", continent: "Europa" }, en: { country: "Malta", capital: "Valletta", continent: "Europe" } },
+    { flag: "🇨🇾", tier: "hard", "pt-BR": { country: "Chipre", capital: "Nicósia", continent: "Europa" }, en: { country: "Cyprus", capital: "Nicosia", continent: "Europe" } },
+    { flag: "🇦🇿", tier: "hard", "pt-BR": { country: "Azerbaijão", capital: "Baku", continent: "Ásia" }, en: { country: "Azerbaijan", capital: "Baku", continent: "Asia" } },
+    { flag: "🇳🇵", tier: "hard", "pt-BR": { country: "Nepal", capital: "Catmandu", continent: "Ásia" }, en: { country: "Nepal", capital: "Kathmandu", continent: "Asia" } },
+    { flag: "🇲🇲", tier: "hard", "pt-BR": { country: "Mianmar", capital: "Naypyidaw", continent: "Ásia" }, en: { country: "Myanmar", capital: "Naypyidaw", continent: "Asia" } },
+    { flag: "🇰🇭", tier: "hard", "pt-BR": { country: "Camboja", capital: "Phnom Penh", continent: "Ásia" }, en: { country: "Cambodia", capital: "Phnom Penh", continent: "Asia" } },
+    { flag: "🇲🇳", tier: "hard", "pt-BR": { country: "Mongólia", capital: "Ulaanbaatar", continent: "Ásia" }, en: { country: "Mongolia", capital: "Ulaanbaatar", continent: "Asia" } },
+    { flag: "🇯🇴", tier: "hard", "pt-BR": { country: "Jordânia", capital: "Amã", continent: "Ásia" }, en: { country: "Jordan", capital: "Amman", continent: "Asia" } },
+    { flag: "🇴🇲", tier: "hard", "pt-BR": { country: "Omã", capital: "Mascate", continent: "Ásia" }, en: { country: "Oman", capital: "Muscat", continent: "Asia" } },
+    { flag: "🇵🇰", tier: "hard", "pt-BR": { country: "Paquistão", capital: "Islamabad", continent: "Ásia" }, en: { country: "Pakistan", capital: "Islamabad", continent: "Asia" } },
+    { flag: "🇧🇩", tier: "hard", "pt-BR": { country: "Bangladesh", capital: "Daca", continent: "Ásia" }, en: { country: "Bangladesh", capital: "Dhaka", continent: "Asia" } },
+    { flag: "🇺🇬", tier: "hard", "pt-BR": { country: "Uganda", capital: "Campala", continent: "África" }, en: { country: "Uganda", capital: "Kampala", continent: "Africa" } },
+    { flag: "🇷🇼", tier: "hard", "pt-BR": { country: "Ruanda", capital: "Kigali", continent: "África" }, en: { country: "Rwanda", capital: "Kigali", continent: "Africa" } },
+    { flag: "🇲🇬", tier: "hard", "pt-BR": { country: "Madagascar", capital: "Antananarivo", continent: "África" }, en: { country: "Madagascar", capital: "Antananarivo", continent: "Africa" } },
+    { flag: "🇧🇼", tier: "hard", "pt-BR": { country: "Botsuana", capital: "Gaborone", continent: "África" }, en: { country: "Botswana", capital: "Gaborone", continent: "Africa" } },
+    { flag: "🇿🇼", tier: "hard", "pt-BR": { country: "Zimbábue", capital: "Harare", continent: "África" }, en: { country: "Zimbabwe", capital: "Harare", continent: "Africa" } },
+    { flag: "🇫🇯", tier: "hard", "pt-BR": { country: "Fiji", capital: "Suva", continent: "Oceania" }, en: { country: "Fiji", capital: "Suva", continent: "Oceania" } },
+    { flag: "🇵🇬", tier: "hard", "pt-BR": { country: "Papua-Nova Guiné", capital: "Port Moresby", continent: "Oceania" }, en: { country: "Papua New Guinea", capital: "Port Moresby", continent: "Oceania" } },
+    { flag: "🇼🇸", tier: "hard", "pt-BR": { country: "Samoa", capital: "Apia", continent: "Oceania" }, en: { country: "Samoa", capital: "Apia", continent: "Oceania" } },
+  ];
+
+  const CONTINENTS = [
+    { id: "sa", "pt-BR": "América do Sul", en: "South America" },
+    { id: "na", "pt-BR": "América do Norte", en: "North America" },
+    { id: "eu", "pt-BR": "Europa", en: "Europe" },
+    { id: "as", "pt-BR": "Ásia", en: "Asia" },
+    { id: "af", "pt-BR": "África", en: "Africa" },
+    { id: "oc", "pt-BR": "Oceania", en: "Oceania" },
   ];
 
   const state = {
@@ -328,12 +383,25 @@
     const target = candidates[Math.floor(Math.random() * candidates.length)] || pool[0];
     state.lastFlag = target.flag;
 
+    const mixedKinds = ["capitals", "flags", "continents"];
     const kind =
       state.topic === "mixed"
-        ? Math.random() < 0.5
-          ? "capitals"
-          : "flags"
+        ? mixedKinds[Math.floor(Math.random() * mixedKinds.length)]
         : state.topic;
+
+    if (kind === "continents") {
+      const targetContPt = target["pt-BR"].continent;
+      const targetContObj = CONTINENTS.find((c) => c["pt-BR"] === targetContPt) || CONTINENTS[0];
+      const otherConts = shuffle(CONTINENTS.filter((c) => c.id !== targetContObj.id)).slice(0, 3);
+      const optionContinents = shuffle([targetContObj, ...otherConts]);
+
+      return {
+        target,
+        kind,
+        correctValue: targetContObj.id,
+        optionContinents,
+      };
+    }
 
     const distractors = pickDistractors(target, pool);
     const optionEntries = shuffle([target, ...distractors]);
@@ -341,6 +409,7 @@
     return {
       target,
       kind,
+      correctValue: target.flag,
       optionEntries,
     };
   }
@@ -360,6 +429,13 @@
         const entry = q.optionEntries[idx];
         btn.dataset.value = entry.flag;
         btn.querySelector(".option-val").textContent = entry[l].capital;
+      });
+    } else if (q.kind === "continents") {
+      promptText.textContent = t("geoPromptContinent", targetData.country);
+      optionButtons.forEach((btn, idx) => {
+        const cont = q.optionContinents[idx];
+        btn.dataset.value = cont.id;
+        btn.querySelector(".option-val").textContent = cont[l];
       });
     } else {
       promptText.textContent = t("geoPromptFlag");
@@ -447,17 +523,19 @@
     }
   }
 
-  function handleAnswer(selectedFlag, clickedBtn) {
+  function handleAnswer(selectedValue, clickedBtn) {
     if (!state.isPlaying || state.isLocked || !state.currentQuestion) return;
     state.isLocked = true;
 
     const q = state.currentQuestion;
-    const isCorrect = selectedFlag === q.target.flag;
+    const isCorrect = selectedValue === q.correctValue;
     const l = lang();
     const d = q.target[l];
     const fact =
       q.kind === "capitals"
         ? t("geoFactCapital", d.capital, d.country, d.continent)
+        : q.kind === "continents"
+        ? t("geoFactContinent", d.country, d.continent, d.capital)
         : t("geoFactFlag", d.country, d.capital, d.continent);
 
     if (isCorrect) {
@@ -487,7 +565,7 @@
       feedbackLine.classList.add("is-wrong");
       if (clickedBtn) clickedBtn.classList.add("is-wrong");
       optionButtons.forEach((btn) => {
-        if (btn.dataset.value === q.target.flag) {
+        if (btn.dataset.value === q.correctValue) {
           btn.classList.add("is-correct");
         }
       });

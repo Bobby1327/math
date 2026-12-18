@@ -29,24 +29,52 @@
     { num: 22, symbol: "Ti", tier: "easy", "pt-BR": { name: "Titânio", fact: "Metal super-resistente e leve usado na aviação." }, en: { name: "Titanium", fact: "A super-strong, lightweight metal used in aerospace." } },
     { num: 30, symbol: "Zn", tier: "easy", "pt-BR": { name: "Zinco", fact: "Protege o aço contra ferrugem (galvanização)." }, en: { name: "Zinc", fact: "Protects steel from rusting (galvanization)." } },
     { num: 78, symbol: "Pt", tier: "easy", "pt-BR": { name: "Platina", fact: "Metal nobre raro usado em joias e catalisadores." }, en: { name: "Platinum", fact: "A rare noble metal used in jewelry and converters." } },
+    { num: 3, symbol: "Li", tier: "easy", "pt-BR": { name: "Lítio", fact: "Metal mais leve da tabela, usado em baterias recarregáveis." }, en: { name: "Lithium", fact: "The lightest metal, used in rechargeable batteries." } },
+    { num: 5, symbol: "B", tier: "easy", "pt-BR": { name: "Boro", fact: "Usado em vidros resistentes ao calor (borossilicato)." }, en: { name: "Boron", fact: "Used in heat-resistant borosilicate glass." } },
+    { num: 9, symbol: "F", tier: "easy", "pt-BR": { name: "Flúor", fact: "Elemento mais reativo, usado em pastas de dente." }, en: { name: "Fluorine", fact: "The most reactive element, used in toothpaste." } },
+    { num: 18, symbol: "Ar", tier: "easy", "pt-BR": { name: "Argônio", fact: "Terceiro gás mais abundante da atmosfera terrestre." }, en: { name: "Argon", fact: "The third most abundant gas in Earth's atmosphere." } },
+    { num: 24, symbol: "Cr", tier: "easy", "pt-BR": { name: "Cromo", fact: "Dá brilho ao aço inoxidável e vem do grego 'cor'." }, en: { name: "Chromium", fact: "Gives stainless steel its shine; named for 'color'." } },
+    { num: 27, symbol: "Co", tier: "easy", "pt-BR": { name: "Cobalto", fact: "Usado para produzir pigmentos azuis intensos e ímãs." }, en: { name: "Cobalt", fact: "Used to make deep blue pigments and strong magnets." } },
+    { num: 28, symbol: "Ni", tier: "easy", "pt-BR": { name: "Níquel", fact: "Metal prateado muito usado em moedas e ligas metálicas." }, en: { name: "Nickel", fact: "A silvery metal widely used in coins and alloys." } },
+    { num: 35, symbol: "Br", tier: "easy", "pt-BR": { name: "Bromo", fact: "Único não-metal líquido à temperatura ambiente." }, en: { name: "Bromine", fact: "The only nonmetal that is liquid at room temperature." } },
+    { num: 53, symbol: "I", tier: "easy", "pt-BR": { name: "Iodo", fact: "Essencial para a tireoide e adicionado ao sal de cozinha." }, en: { name: "Iodine", fact: "Essential for the thyroid and added to table salt." } },
+    { num: 56, symbol: "Ba", tier: "easy", "pt-BR": { name: "Bário", fact: "Usado em exames de raio-X e fogos de artifício verdes." }, en: { name: "Barium", fact: "Used in X-ray imaging and green fireworks." } },
 
     // Hard: Latin-derived & less obvious symbols
+    { num: 4, symbol: "Be", tier: "hard", "pt-BR": { name: "Berílio", fact: "Presente em esmeraldas e usado em espelhos espaciais." }, en: { name: "Beryllium", fact: "Found in emeralds and used in space telescope mirrors." } },
     { num: 11, symbol: "Na", tier: "hard", "pt-BR": { name: "Sódio", fact: "Do latim 'natrium'. Forma o sal de cozinha (NaCl)." }, en: { name: "Sodium", fact: "From Latin 'natrium'. Forms table salt (NaCl)." } },
     { num: 15, symbol: "P", tier: "hard", "pt-BR": { name: "Fósforo", fact: "Essencial no DNA e nas caixinhas de fósforo." }, en: { name: "Phosphorus", fact: "Essential in DNA and matchboxes." } },
     { num: 16, symbol: "S", tier: "hard", "pt-BR": { name: "Enxofre", fact: "Mineral amarelo encontrado perto de vulcões." }, en: { name: "Sulfur", fact: "A yellow mineral often found near volcanoes." } },
     { num: 19, symbol: "K", tier: "hard", "pt-BR": { name: "Potássio", fact: "Do latim 'kalium'. Presente em bananas." }, en: { name: "Potassium", fact: "From Latin 'kalium'. Found in bananas." } },
+    { num: 23, symbol: "V", tier: "hard", "pt-BR": { name: "Vanádio", fact: "Fortalece ligas de aço usadas em ferramentas." }, en: { name: "Vanadium", fact: "Strengthens steel alloys used in heavy tools." } },
+    { num: 25, symbol: "Mn", tier: "hard", "pt-BR": { name: "Manganês", fact: "Essencial na fabricação de aço e baterias." }, en: { name: "Manganese", fact: "Essential in steelmaking and dry-cell batteries." } },
     { num: 26, symbol: "Fe", tier: "hard", "pt-BR": { name: "Ferro", fact: "Do latim 'ferrum'. Transporta oxigênio no sangue." }, en: { name: "Iron", fact: "From Latin 'ferrum'. Carries oxygen in blood." } },
     { num: 29, symbol: "Cu", tier: "hard", "pt-BR": { name: "Cobre", fact: "Do latim 'cuprum'. Ótimo condutor de eletricidade." }, en: { name: "Copper", fact: "From Latin 'cuprum'. Great electrical conductor." } },
+    { num: 31, symbol: "Ga", tier: "hard", "pt-BR": { name: "Gálio", fact: "Metal que derrete na palma da mão (29,7 °C)." }, en: { name: "Gallium", fact: "A metal that melts in your hand (29.7 °C)." } },
+    { num: 33, symbol: "As", tier: "hard", "pt-BR": { name: "Arsênio", fact: "Semimetal usado em semicondutores especiais." }, en: { name: "Arsenic", fact: "A metalloid used in specialized semiconductors." } },
+    { num: 34, symbol: "Se", tier: "hard", "pt-BR": { name: "Selênio", fact: "Importante antioxidante encontrado na castanha-do-pará." }, en: { name: "Selenium", fact: "An antioxidant mineral found in Brazil nuts." } },
+    { num: 36, symbol: "Kr", tier: "hard", "pt-BR": { name: "Criptônio", fact: "Gás nobre usado em flashes fotográficos de alta velocidade." }, en: { name: "Krypton", fact: "A noble gas used in high-speed camera flashes." } },
+    { num: 38, symbol: "Sr", tier: "hard", "pt-BR": { name: "Estrôncio", fact: "Produz a cor vermelha brilhante em fogos de artifício." }, en: { name: "Strontium", fact: "Produces bright red colors in fireworks." } },
+    { num: 46, symbol: "Pd", tier: "hard", "pt-BR": { name: "Paládio", fact: "Metal precioso usado em catalisadores automotivos." }, en: { name: "Palladium", fact: "A precious metal used in catalytic converters." } },
     { num: 47, symbol: "Ag", tier: "hard", "pt-BR": { name: "Prata", fact: "Do latim 'argentum'. Melhor condutor elétrico." }, en: { name: "Silver", fact: "From Latin 'argentum'. Best electrical conductor." } },
     { num: 50, symbol: "Sn", tier: "hard", "pt-BR": { name: "Estanho", fact: "Do latim 'stannum'. Usado em ligas de bronze e solda." }, en: { name: "Tin", fact: "From Latin 'stannum'. Used in bronze and solder." } },
+    { num: 51, symbol: "Sb", tier: "hard", "pt-BR": { name: "Antimônio", fact: "Do latim 'stibium'. Usado em retardantes de chama." }, en: { name: "Antimony", fact: "From Latin 'stibium'. Used in flame retardants." } },
+    { num: 54, symbol: "Xe", tier: "hard", "pt-BR": { name: "Xenônio", fact: "Gás nobre usado em faróis de alta intensidade e propulsores iônicos." }, en: { name: "Xenon", fact: "A noble gas used in bright headlights and ion thrusters." } },
+    { num: 55, symbol: "Cs", tier: "hard", "pt-BR": { name: "Césio", fact: "Usado nos relógios atômicos mais precisos do mundo." }, en: { name: "Cesium", fact: "Used in the world's most accurate atomic clocks." } },
     { num: 74, symbol: "W", tier: "hard", "pt-BR": { name: "Tungstênio", fact: "Do alemão 'Wolfram'. Tem o maior ponto de fusão dos metais." }, en: { name: "Tungsten", fact: "From 'Wolfram'. Has the highest melting point of metals." } },
+    { num: 76, symbol: "Os", tier: "hard", "pt-BR": { name: "Ósmio", fact: "O elemento natural mais denso da Terra." }, en: { name: "Osmium", fact: "The densest naturally occurring element on Earth." } },
     { num: 79, symbol: "Au", tier: "hard", "pt-BR": { name: "Ouro", fact: "Do latim 'aurum'. Metal precioso que não enferruja." }, en: { name: "Gold", fact: "From Latin 'aurum'. Precious metal that never rusts." } },
     { num: 80, symbol: "Hg", tier: "hard", "pt-BR": { name: "Mercúrio", fact: "Único metal líquido à temperatura ambiente." }, en: { name: "Mercury", fact: "The only metal that is liquid at room temperature." } },
     { num: 82, symbol: "Pb", tier: "hard", "pt-BR": { name: "Chumbo", fact: "Do latim 'plumbum'. Metal denso usado em blindagens." }, en: { name: "Lead", fact: "From Latin 'plumbum'. Dense metal used for shielding." } },
+    { num: 83, symbol: "Bi", tier: "hard", "pt-BR": { name: "Bismuto", fact: "Forma cristais coloridos em formato de escada." }, en: { name: "Bismuth", fact: "Forms iridescent, staircase-shaped crystals." } },
+    { num: 88, symbol: "Ra", tier: "hard", "pt-BR": { name: "Rádio", fact: "Elemento radioativo descoberto por Marie e Pierre Curie." }, en: { name: "Radium", fact: "Radioactive element discovered by Marie and Pierre Curie." } },
+    { num: 90, symbol: "Th", tier: "hard", "pt-BR": { name: "Tório", fact: "Nomeado em homenagem a Thor, deus nórdico do trovão." }, en: { name: "Thorium", fact: "Named after Thor, the Norse god of thunder." } },
     { num: 92, symbol: "U", tier: "hard", "pt-BR": { name: "Urânio", fact: "Elemento pesado usado como combustível nuclear." }, en: { name: "Uranium", fact: "A heavy element used as nuclear fuel." } },
+    { num: 94, symbol: "Pu", tier: "hard", "pt-BR": { name: "Plutônio", fact: "Nomeado em homenagem a Plutão; alimenta sondas espaciais." }, en: { name: "Plutonium", fact: "Named after Pluto; powers deep-space probes." } },
   ];
 
   const state = {
+    topic: "mixed",
     difficulty: "easy",
     mode: "timed",
     soundEnabled: true,
@@ -248,11 +276,18 @@
     const target = candidates[Math.floor(Math.random() * candidates.length)] || pool[0];
     state.lastSymbol = target.symbol;
 
+    const mixedKinds = ["toName", "toSymbol", "atomic"];
+    const kind =
+      state.topic === "mixed"
+        ? mixedKinds[Math.floor(Math.random() * mixedKinds.length)]
+        : state.topic;
+
     const distractors = shuffle(ELEMENTS.filter((e) => e.symbol !== target.symbol)).slice(0, 3);
     const optionEntries = shuffle([target, ...distractors]);
 
     return {
       target,
+      kind,
       optionEntries,
     };
   }
@@ -264,14 +299,32 @@
 
     questionTag.textContent = t("questionN", state.questionNumber);
     atomicNumDisplay.textContent = String(q.target.num);
-    symbolDisplay.textContent = q.target.symbol;
-    promptText.textContent = t("chemPrompt", q.target.symbol);
 
-    optionButtons.forEach((btn, idx) => {
-      const entry = q.optionEntries[idx];
-      btn.dataset.value = entry.symbol;
-      btn.querySelector(".option-val").textContent = entry[l].name;
-    });
+    if (q.kind === "toSymbol") {
+      symbolDisplay.textContent = "?";
+      promptText.textContent = t("chemPromptSymbol", q.target[l].name);
+      optionButtons.forEach((btn, idx) => {
+        const entry = q.optionEntries[idx];
+        btn.dataset.value = entry.symbol;
+        btn.querySelector(".option-val").textContent = entry.symbol;
+      });
+    } else if (q.kind === "atomic") {
+      symbolDisplay.textContent = "?";
+      promptText.textContent = t("chemPromptAtomic", q.target.num);
+      optionButtons.forEach((btn, idx) => {
+        const entry = q.optionEntries[idx];
+        btn.dataset.value = entry.symbol;
+        btn.querySelector(".option-val").textContent = entry[l].name;
+      });
+    } else {
+      symbolDisplay.textContent = q.target.symbol;
+      promptText.textContent = t("chemPrompt", q.target.symbol);
+      optionButtons.forEach((btn, idx) => {
+        const entry = q.optionEntries[idx];
+        btn.dataset.value = entry.symbol;
+        btn.querySelector(".option-val").textContent = entry[l].name;
+      });
+    }
   }
 
   function renderQuestion() {
