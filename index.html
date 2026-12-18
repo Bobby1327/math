@@ -164,10 +164,10 @@
             <button type="button" class="seg-btn is-selected" data-group="difficulty" data-value="easy" data-i18n="easy">Fácil</button>
             <button type="button" class="seg-btn" data-group="difficulty" data-value="medium" data-i18n="medium">Médio</button>
             <button type="button" class="seg-btn" data-group="difficulty" data-value="hard" data-i18n="hard">Difícil</button>
-            <button type="button" class="seg-btn seg-btn-bruno" data-group="difficulty" data-value="bruno">💀 Bruno</button>
+            <button type="button" class="seg-btn seg-btn-bruno" data-group="difficulty" data-value="bruno" data-i18n="impossibleBtn">💀 Impossível</button>
           </div>
           <p id="bruno-note" class="bruno-note is-hidden" data-i18n-html="brunoNote">
-            💀 <strong>Modo Bruno:</strong> 30s por questão, pontuação extra (+30 pts) e <strong>errou, acabou!</strong>
+            💀 <strong>Modo Impossível:</strong> 30s por questão, pontuação extra (+30 pts) e <strong>errou, acabou!</strong>
           </p>
         </div>
 
@@ -513,9 +513,19 @@
 
         <div id="chem-question-box" class="question-box geo-question-box">
           <span class="question-tag" id="chem-question-tag">Questão 1</span>
-          <div class="chem-tile" aria-hidden="true">
-            <span class="chem-atomic" id="chem-atomic-num">8</span>
-            <span class="chem-symbol" id="chem-symbol-display">O</span>
+          <div class="chem-table-row" aria-hidden="true">
+            <div class="chem-neighbor-tile is-hidden" id="chem-prev-tile">
+              <span class="chem-atomic" id="chem-prev-num">7</span>
+              <span class="chem-neighbor-symbol" id="chem-prev-symbol">N</span>
+            </div>
+            <div class="chem-tile">
+              <span class="chem-atomic" id="chem-atomic-num">8</span>
+              <span class="chem-symbol" id="chem-symbol-display">O</span>
+            </div>
+            <div class="chem-neighbor-tile is-hidden" id="chem-next-tile">
+              <span class="chem-atomic" id="chem-next-num">9</span>
+              <span class="chem-neighbor-symbol" id="chem-next-symbol">F</span>
+            </div>
           </div>
           <div class="geo-prompt" id="chem-prompt-text">Qual elemento tem o símbolo "O"?</div>
           <div class="feedback-line geo-feedback-line" id="chem-feedback-line" aria-live="assertive"></div>

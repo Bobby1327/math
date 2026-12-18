@@ -123,8 +123,28 @@
   const timerBarWrap = document.getElementById("chem-timer-bar-wrap");
   const timerBar = document.getElementById("chem-timer-bar");
 
+  const SYMBOLS_BY_NUM = [
+    "",
+    "H","He","Li","Be","B","C","N","O","F","Ne",
+    "Na","Mg","Al","Si","P","S","Cl","Ar","K","Ca",
+    "Sc","Ti","V","Cr","Mn","Fe","Co","Ni","Cu","Zn",
+    "Ga","Ge","As","Se","Br","Kr","Rb","Sr","Y","Zr",
+    "Nb","Mo","Tc","Ru","Rh","Pd","Ag","Cd","In","Sn",
+    "Sb","Te","I","Xe","Cs","Ba","La","Ce","Pr","Nd",
+    "Pm","Sm","Eu","Gd","Tb","Dy","Ho","Er","Tm","Yb",
+    "Lu","Hf","Ta","W","Re","Os","Ir","Pt","Au","Hg",
+    "Tl","Pb","Bi","Po","At","Rn","Fr","Ra","Ac","Th",
+    "Pa","U","Np","Pu","Am","Cm"
+  ];
+
   const questionBox = document.getElementById("chem-question-box");
   const questionTag = document.getElementById("chem-question-tag");
+  const prevTile = document.getElementById("chem-prev-tile");
+  const prevNum = document.getElementById("chem-prev-num");
+  const prevSymbol = document.getElementById("chem-prev-symbol");
+  const nextTile = document.getElementById("chem-next-tile");
+  const nextNum = document.getElementById("chem-next-num");
+  const nextSymbol = document.getElementById("chem-next-symbol");
   const atomicNumDisplay = document.getElementById("chem-atomic-num");
   const symbolDisplay = document.getElementById("chem-symbol-display");
   const promptText = document.getElementById("chem-prompt-text");
@@ -299,6 +319,28 @@
 
     questionTag.textContent = t("questionN", state.questionNumber);
     atomicNumDisplay.textContent = String(q.target.num);
+
+    if (q.kind === "atomic") {
+      const pNum = q.target.num - 1;
+      const nNum = q.target.num + 1;
+      if (pNum >= 1 && SYMBOLS_BY_NUM[pNum]) {
+        prevNum.textContent = String(pNum);
+        prevSymbol.textContent = SYMBOLS_BY_NUM[pNum];
+        prevTile.classList.remove("is-hidden");
+      } else {
+        prevTile.classList.add("is-hidden");
+      }
+      if (SYMBOLS_BY_NUM[nNum]) {
+        nextNum.textContent = String(nNum);
+        nextSymbol.textContent = SYMBOLS_BY_NUM[nNum];
+        nextTile.classList.remove("is-hidden");
+      } else {
+        nextTile.classList.add("is-hidden");
+      }
+    } else {
+      prevTile.classList.add("is-hidden");
+      nextTile.classList.add("is-hidden");
+    }
 
     if (q.kind === "toSymbol") {
       symbolDisplay.textContent = "?";

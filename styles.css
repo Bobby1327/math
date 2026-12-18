@@ -1050,10 +1050,17 @@ body {
   background: linear-gradient(135deg, #fb923c, #f472b6) !important;
 }
 
+.chem-table-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 6px 0 12px;
+}
+
 .chem-tile {
   width: 96px;
   height: 96px;
-  margin: 6px auto 12px;
   border-radius: 20px;
   background: linear-gradient(145deg, rgba(251, 146, 60, 0.22), rgba(244, 114, 182, 0.16));
   border: 2px solid rgba(251, 146, 60, 0.55);
@@ -1063,6 +1070,35 @@ body {
   align-items: center;
   justify-content: center;
   position: relative;
+}
+
+.chem-neighbor-tile {
+  width: 74px;
+  height: 74px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-bright);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  opacity: 0.78;
+}
+
+.chem-neighbor-tile .chem-atomic {
+  font-size: 0.7rem;
+  top: 5px;
+  left: 8px;
+  color: var(--ink-muted);
+}
+
+.chem-neighbor-symbol {
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1;
 }
 
 .chem-atomic {

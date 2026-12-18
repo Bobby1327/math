@@ -398,7 +398,7 @@
           ? isEn ? " • 😌 Warmup" : " • 😌 Aquecimento"
           : q === 3
           ? isEn ? " • ☠️ TRAP" : " • ☠️ ARMADILHA"
-          : " • 💀 Bruno";
+          : isEn ? " • 💀 Impossible" : " • 💀 Impossível";
       questionTag.textContent = `${t("questionN", q)}${phase}`;
     } else {
       questionTag.textContent = t("questionN", state.questionNumber);
