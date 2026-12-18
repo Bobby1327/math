@@ -41,6 +41,11 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  touch-action: manipulation;
 }
 
 body {
@@ -52,6 +57,7 @@ body {
     linear-gradient(180deg, #0f0c29 0%, #1a0533 100%);
   color: var(--ink);
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -169,7 +175,7 @@ body {
 
 .home-title {
   font-family: "Fredoka", sans-serif;
-  font-size: 2.4rem;
+  font-size: clamp(1.8rem, 6.5vw, 2.4rem);
   line-height: 1.1;
   letter-spacing: -0.02em;
   background: linear-gradient(90deg, #c084fc, #818cf8, #22d3ee);
@@ -304,6 +310,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
   gap: 12px;
   margin-bottom: 18px;
 }
@@ -1173,23 +1180,6 @@ body {
   font-size: 1.6rem;
 }
 
-@media (max-width: 520px) {
-  .chem-mini-table {
-    grid-template-columns: repeat(5, 52px);
-    gap: 5px;
-  }
-
-  .chem-mini-cell {
-    width: 52px;
-    height: 52px;
-    border-radius: 11px;
-  }
-
-  .chem-mini-sym {
-    font-size: 1.15rem;
-  }
-}
-
 .chem-atomic {
   position: absolute;
   top: 7px;
@@ -1207,28 +1197,153 @@ body {
   line-height: 1;
 }
 
-/* ══════════════════════════════════════════
-   RESPONSIVE
-══════════════════════════════════════════ */
-@media (max-width: 520px) {
+@media (max-width: 560px) {
+  body {
+    align-items: flex-start;
+    padding: 14px 12px 28px;
+  }
+
+  .home-header {
+    margin-bottom: 20px;
+  }
+
+  .home-logo {
+    gap: 12px;
+  }
+
+  .home-logo-badge {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+  }
+
+  .logo-svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  .game-card {
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .game-card-icon {
+    font-size: 2.15rem;
+  }
+
+  .topbar {
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .brand {
+    gap: 8px;
+    flex: 1 1 100%;
+  }
+
+  .brand-badge {
+    width: 38px;
+    height: 38px;
+    font-size: 1.15rem;
+  }
+
+  .brand-title {
+    font-size: 1.25rem;
+  }
+
+  .topbar-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
   .card {
-    padding: 20px;
+    padding: 18px 16px;
+    border-radius: 20px;
   }
 
   .config-row {
     grid-template-columns: 1fr;
   }
 
+  .segmented {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .seg-btn {
+    flex: 1 1 45%;
+    padding: 9px 8px;
+    font-size: 0.85rem;
+  }
+
   .hud {
     flex-wrap: wrap;
+    gap: 8px;
   }
 
   .hud-stat {
     flex: 1;
     min-width: 70px;
+    padding: 7px 10px;
   }
 
   .ghost-btn {
     width: 100%;
+  }
+
+  .question-box {
+    padding: 20px 14px 16px;
+    margin-bottom: 14px;
+  }
+
+  .geo-flag {
+    font-size: 3.4rem;
+  }
+
+  .geo-prompt {
+    font-size: 1.2rem;
+  }
+
+  .options-grid {
+    gap: 10px;
+  }
+
+  .option-btn {
+    padding: 15px 10px;
+    font-size: 1.35rem;
+    border-radius: 15px;
+  }
+
+  .geo-option-btn {
+    padding: 12px 10px;
+    min-height: 56px;
+    font-size: 0.95rem;
+    overflow-wrap: break-word;
+  }
+
+  .key-hint,
+  .controls-hint {
+    display: none;
+  }
+
+  .chem-mini-table {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    max-width: 300px;
+    gap: 5px;
+  }
+
+  .chem-mini-cell {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    border-radius: 11px;
+  }
+
+  .chem-mini-sym {
+    font-size: 1.1rem;
+  }
+
+  .chem-mini-cell.is-target .chem-mini-sym {
+    font-size: 1.25rem;
   }
 }
