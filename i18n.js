@@ -14,7 +14,6 @@
       geoCardDesc: "Aprenda capitais, bandeiras e continentes do mundo.",
       chemCardTitle: "Elementos",
       chemCardDesc: "Descubra os símbolos químicos da tabela periódica.",
-      creditsLabel: "Integrantes:",
 
       // Shared UI
       backHome: "← KlyveGames",
@@ -134,7 +133,6 @@
       geoCardDesc: "Learn world capitals, flags, and continents.",
       chemCardTitle: "Elements",
       chemCardDesc: "Learn chemical symbols from the periodic table.",
-      creditsLabel: "Team:",
 
       // Shared UI
       backHome: "← KlyveGames",
