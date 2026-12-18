@@ -137,14 +137,32 @@
     "Pa","U","Np","Pu","Am","Cm"
   ];
 
+  function getPeriodicCoords(num) {
+    if (num === 1) return { row: 1, col: 1 };
+    if (num === 2) return { row: 1, col: 18 };
+    if (num <= 4) return { row: 2, col: num - 2 };
+    if (num <= 10) return { row: 2, col: num + 8 };
+    if (num <= 12) return { row: 3, col: num - 10 };
+    if (num <= 18) return { row: 3, col: num };
+    if (num <= 36) return { row: 4, col: num - 18 };
+    if (num <= 54) return { row: 5, col: num - 36 };
+    if (num <= 57) return { row: 6, col: num - 54 };
+    if (num <= 71) return { row: 8, col: num - 54 }; // Lanthanides
+    if (num <= 86) return { row: 6, col: num - 68 };
+    if (num <= 89) return { row: 7, col: num - 86 };
+    return { row: 9, col: num - 86 }; // Actinides (90..96)
+  }
+
+  const PERIODIC_GRID = {};
+  for (let n = 1; n < SYMBOLS_BY_NUM.length; n += 1) {
+    const { row, col } = getPeriodicCoords(n);
+    PERIODIC_GRID[`${row},${col}`] = { num: n, symbol: SYMBOLS_BY_NUM[n] };
+  }
+
   const questionBox = document.getElementById("chem-question-box");
   const questionTag = document.getElementById("chem-question-tag");
-  const prevTile = document.getElementById("chem-prev-tile");
-  const prevNum = document.getElementById("chem-prev-num");
-  const prevSymbol = document.getElementById("chem-prev-symbol");
-  const nextTile = document.getElementById("chem-next-tile");
-  const nextNum = document.getElementById("chem-next-num");
-  const nextSymbol = document.getElementById("chem-next-symbol");
+  const singleRow = document.getElementById("chem-single-row");
+  const miniTable = document.getElementById("chem-mini-table");
   const atomicNumDisplay = document.getElementById("chem-atomic-num");
   const symbolDisplay = document.getElementById("chem-symbol-display");
   const promptText = document.getElementById("chem-prompt-text");
@@ -321,25 +339,33 @@
     atomicNumDisplay.textContent = String(q.target.num);
 
     if (q.kind === "atomic") {
-      const pNum = q.target.num - 1;
-      const nNum = q.target.num + 1;
-      if (pNum >= 1 && SYMBOLS_BY_NUM[pNum]) {
-        prevNum.textContent = String(pNum);
-        prevSymbol.textContent = SYMBOLS_BY_NUM[pNum];
-        prevTile.classList.remove("is-hidden");
-      } else {
-        prevTile.classList.add("is-hidden");
-      }
-      if (SYMBOLS_BY_NUM[nNum]) {
-        nextNum.textContent = String(nNum);
-        nextSymbol.textContent = SYMBOLS_BY_NUM[nNum];
-        nextTile.classList.remove("is-hidden");
-      } else {
-        nextTile.classList.add("is-hidden");
+      singleRow.classList.add("is-hidden");
+      miniTable.classList.remove("is-hidden");
+      miniTable.innerHTML = "";
+
+      const center = getPeriodicCoords(q.target.num);
+      for (let dr = -1; dr <= 1; dr += 1) {
+        for (let dc = -2; dc <= 2; dc += 1) {
+          const r = center.row + dr;
+          const c = center.col + dc;
+          const cellData = PERIODIC_GRID[`${r},${c}`];
+          const cell = document.createElement("div");
+
+          if (dr === 0 && dc === 0) {
+            cell.className = "chem-mini-cell is-target";
+            cell.innerHTML = `<span class="chem-mini-num">${q.target.num}</span><span class="chem-mini-sym">?</span>`;
+          } else if (cellData && r >= 1 && r <= 9 && c >= 1 && c <= 18) {
+            cell.className = "chem-mini-cell";
+            cell.innerHTML = `<span class="chem-mini-num">${cellData.num}</span><span class="chem-mini-sym">${cellData.symbol}</span>`;
+          } else {
+            cell.className = "chem-mini-cell is-empty";
+          }
+          miniTable.appendChild(cell);
+        }
       }
     } else {
-      prevTile.classList.add("is-hidden");
-      nextTile.classList.add("is-hidden");
+      singleRow.classList.remove("is-hidden");
+      miniTable.classList.add("is-hidden");
     }
 
     if (q.kind === "toSymbol") {
