@@ -999,6 +999,19 @@ body {
   color: var(--ink);
 }
 
+.credits-link {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--cyan);
+  text-decoration: none;
+}
+
+.credits-link:hover {
+  text-decoration: underline;
+}
+
 /* ══════════════════════════════════════════
    GEOGRAPHY GAME
 ══════════════════════════════════════════ */
